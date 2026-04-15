@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Gigante del Bajío — Distribuidor Truper</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="catalog_data.js">
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js">
+</script>
+<style>
+:root{--bg:#f8f7f4;--s1:#ffffff;--s2:#f1f0ec;--s3:#e5e3dc;--brd:#d4d1c7;--or:#e8590c;--or2:#c2410c;--or3:#fff7ed;--gr:#059669;--gr2:#d1fae5;--rd:#dc2626;--yw:#d97706;--bl:#2563eb;--dark:#1c1917;--tx:#57534e;--mu:#a8a29e;--R:14px;--shadow:0 1px 3px rgba(28,25,23,.05),0 2px 8px rgba(28,25,23,.04)}
+
+/* ─── MODO OSCURO ─── */
+[data-theme="dark"]{
+  --bg:#0f0e0d;--s1:#1c1917;--s2:#242220;--s3:#2e2b28;--brd:#3a3632;
+  --dark:#f5f4f2;--tx:#a8a29e;--mu:#57534e;
+  --or3:rgba(232,89,12,.12);--gr2:rgba(5,150,105,.12)
+}
+[data-theme="dark"] body{background:var(--bg);color:var(--dark)}
+[data-theme="dark"] .topbar{background:#0a0908}
+[data-theme="dark"] .hero{background:#0a0908}
+[data-theme="dark"] .store-footer{background:#0a0908}
+[data-theme="dark"] .infobar{background:rgba(232,89,12,.08);border-color:rgba(232,89,12,.15)}
+[data-theme="dark"] .pc-img,[data-theme="dark"] .ki-img,[data-theme="dark"] .ac-img{background:#242220}
+[data-theme="dark"] .ac-drop{background:var(--s1);border-color:var(--brd)}
+[data-theme="dark"] img{opacity:.92}
+[data-theme="dark"] .comp-bar{background:#0a0908}
+
+/* toggle */
+.dm-btn{background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.dm-btn:hover{border-color:var(--or);color:var(--or)}
+
+/* ─── BUSCADOR POR IMAGEN IA ─── */
+
+/* ─── HISTORIAL DE VISTOS ─── */
+.hist-sec{max-width:1200px;margin:0 auto;padding:0 24px 0}
+.hist-scroll{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.hist-scroll::-webkit-scrollbar{height:3px}.hist-scroll::-webkit-scrollbar-thumb{background:var(--brd);border-radius:4px}
+.hist-card{min-width:150px;max-width:160px;scroll-snap-align:start;background:var(--s1);border:1px solid var(--brd);border-radius:var(--R);overflow:hidden;cursor:pointer;transition:all .2s;flex-shrink:0}
+.hist-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(28,25,23,.08);border-color:var(--or)}
+.hist-img{height:100px;background:#fafaf8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hist-img img{max-width:85%;max-height:85%;object-fit:contain;mix-blend-mode:multiply}
+.hist-body{padding:8px 10px}.hist-name{font-size:10px;color:var(--tx);line-height:1.3;height:28px;overflow:hidden}.hist-price{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--or);margin-top:3px}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--dark);font-family:'Inter',system-ui,sans-serif;font-size:14px;min-height:100vh;-webkit-font-smoothing:antialiased}
+::selection{background:var(--or);color:#fff}
+
+/* ─── TOPBAR ─── */
+.topbar{background:var(--dark);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;gap:16px}
+.logo{cursor:pointer;flex-shrink:0;display:flex;align-items:center;gap:12px}
+.logo-icon{width:36px;height:36px;background:var(--or);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;font-family:'Space Grotesk',sans-serif}
+.brand{color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;line-height:1.15}.brand span{color:var(--or)}.brand small{display:block;font-size:10px;font-weight:500;color:rgba(255,255,255,.45);letter-spacing:.3px}
+.tsearch{flex:1;max-width:440px;position:relative}.tsearch input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 48px 10px 14px;color:#fff;font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:all .2s}.tsearch input::placeholder{color:rgba(255,255,255,.35)}.tsearch input:focus{background:rgba(255,255,255,.12);border-color:var(--or)}.tsearch button{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:var(--or);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer}.tsearch button:hover{background:var(--or2)}
+.top-right{display:flex;align-items:center;gap:8px}.user-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);padding:8px 12px;border-radius:10px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;font-weight:600;transition:all .2s}.user-btn:hover{border-color:var(--or);color:var(--or)}.user-btn.logged{border-color:var(--gr);color:var(--gr);background:rgba(5,150,105,.08)}
+.cart-btn{display:flex;align-items:center;gap:6px;background:var(--or);color:#fff;border:none;padding:8px 14px;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}.cart-btn:hover{background:var(--or2)}.cart-n{background:#fff;color:var(--or);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+
+/* ─── INFO BAR ─── */
+.infobar{background:var(--or3);border-bottom:1px solid #fed7aa;padding:8px 24px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:12px;color:var(--or2);font-weight:500;flex-wrap:wrap}.infobar b{font-weight:700}
+
+.view{display:none}.view.on{display:block}
+
+/* ─── HERO ─── */
+.hero{background:var(--dark);padding:48px 24px 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(232,89,12,.15),transparent 50%),radial-gradient(circle at 80% 20%,rgba(232,89,12,.1),transparent 50%)}
+.hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-content{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,89,12,.2);border:1px solid rgba(232,89,12,.3);color:var(--or);font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.3px}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,5.5vw,48px);line-height:1.05;color:#fff;margin-bottom:10px}.hero-title span{color:var(--or)}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:8px;line-height:1.5}.hero-addr{font-size:12px;color:rgba(255,255,255,.3);margin-bottom:24px}
+.hero-tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}.htag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.5);font-size:11px;padding:5px 12px;border-radius:6px;font-weight:600;transition:all .15s}.htag:hover{border-color:var(--or);color:var(--or)}
+.sku-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;max-width:480px;margin:0 auto;backdrop-filter:blur(8px)}.sku-box-title{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px}.sku-row{display:flex;gap:8px}.sku-input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;color:#fff;font-size:14px;font-family:'Space Grotesk',monospace;outline:none}.sku-input:focus{border-color:var(--or)}.sku-input::placeholder{color:rgba(255,255,255,.25)}.sku-btn{background:var(--or);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer}.sku-btn:hover{background:var(--or2)}.sku-result{margin-top:10px}.sku-found{background:rgba(5,150,105,.1);border:1px solid rgba(5,150,105,.2);border-radius:10px;padding:10px 14px;font-size:12px;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sku-found-name{flex:1}.sku-found-name strong{color:#fff;display:block;margin-bottom:2px;font-size:11px}.sku-found-price{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--or)}.sku-notfound{color:#ef4444;font-size:12px;padding:4px 0}
+
+/* ─── SECTIONS ─── */
+.home-sec{padding:32px 24px 0;max-width:1200px;margin:0 auto}.sec-hdr{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}.sec-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--dark)}.sec-title span{color:var(--or)}.sec-more{font-size:12px;color:var(--or);cursor:pointer;font-weight:600}.sec-more:hover{text-decoration:underline}
+
+/* ─── OFFERS ─── */
+.offers-scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.offers-scroll::-webkit-scrollbar{height:3px}.offers-scroll::-webkit-scrollbar-thumb{background:var(--brd);border-radius:4px}
+.ofc{min-width:240px;max-width:260px;scroll-snap-align:start;background:var(--s1);border:1px solid var(--brd);border-radius:var(--R);overflow:hidden;transition:all .2s;cursor:pointer;flex-shrink:0;position:relative}.ofc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(28,25,23,.1);border-color:var(--or)}.ofc-img{height:150px;background:#fafaf8;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.ofc-img img{max-width:85%;max-height:85%;object-fit:contain;mix-blend-mode:multiply}.ofc-badge{position:absolute;top:8px;left:8px;background:var(--rd);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px;letter-spacing:.3px}.ofc-body{padding:12px 14px}.ofc-name{font-size:12px;color:var(--tx);line-height:1.3;margin-bottom:6px;height:32px;overflow:hidden}.ofc-prices{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}.ofc-now{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--or)}.ofc-was{font-size:12px;color:var(--mu);text-decoration:line-through}.ofc-timer{font-size:10px;color:var(--rd);font-weight:600;margin-top:4px}
+
+/* ─── CATEGORIES ─── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding-bottom:32px}.cat-card{background:var(--s1);border:1px solid var(--brd);border-radius:var(--R);padding:16px 10px;text-align:center;cursor:pointer;transition:all .15s}.cat-card:hover{border-color:var(--or);transform:translateY(-2px);box-shadow:0 4px 16px rgba(28,25,23,.06)}.cat-icon{font-size:26px;display:block;margin-bottom:6px}.cat-name{font-size:11px;font-weight:700;line-height:1.25;margin-bottom:3px;color:var(--dark)}.cat-count{font-size:10px;color:var(--mu)}
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb{background:var(--s1);border-bottom:1px solid var(--brd);padding:12px 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.bc-back{color:var(--or);cursor:pointer;font-size:16px;font-weight:700;padding:4px 8px;border-radius:6px;transition:background .15s;line-height:1}.bc-back:hover{background:var(--or3)}.bc-home{color:var(--or);cursor:pointer;font-weight:600}.bc-home:hover{text-decoration:underline}.bc-sep{color:var(--mu);font-size:11px}.bc-cur{color:var(--tx)}
+.filterbar{background:var(--s1);border-bottom:1px solid var(--brd);padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fi{flex:1;min-width:160px;background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:10px 14px;color:var(--dark);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s}.fi:focus{border-color:var(--or)}
+.fsel{background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:10px 14px;color:var(--dark);font-size:13px;font-family:'Inter',sans-serif;outline:none}.fsel option{background:var(--s1)}
+.rcount{font-size:12px;color:var(--mu)}
+
+/* ─── PRODUCT GRID ─── */
+.grid-wrap{padding:20px 24px;max-width:1200px;margin:0 auto}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
+.pc{background:var(--s1);border:1px solid var(--brd);border-radius:var(--R);overflow:hidden;cursor:pointer;transition:all .2s}.pc:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(28,25,23,.08);border-color:var(--or)}
+.pc-img{width:100%;height:150px;background:#fafaf8;display:flex;align-items:center;justify-content:center;overflow:hidden}.pc-img img{max-width:85%;max-height:85%;object-fit:contain;display:block;mix-blend-mode:multiply}.pc-noimg{font-size:32px;color:#d4d1c7;display:none;width:100%;height:100%;align-items:center;justify-content:center}
+.pc-body{padding:10px 12px}.pc-brand{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--or);margin-bottom:3px}.pc-name{font-size:11px;color:var(--tx);line-height:1.35;height:30px;overflow:hidden;margin-bottom:4px}.pc-codes{font-size:10px;color:var(--mu);font-family:'Space Grotesk',monospace;margin-bottom:6px}.pc-price{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:8px}.pc-price small{font-size:10px;color:var(--mu);font-weight:400}
+.pc-promo-price{color:var(--or)!important}.pc-promo-was{font-size:11px;color:var(--mu);text-decoration:line-through;margin-left:6px}
+.add-btn{width:100%;background:var(--dark);color:#fff;border:none;padding:8px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;letter-spacing:.2px}.add-btn:hover{background:var(--or)}.add-btn.added{background:var(--gr)}
+
+/* ─── PAGINATION ─── */
+.pagination{display:flex;justify-content:center;gap:6px;padding:20px;flex-wrap:wrap}.pag-btn{background:var(--s1);border:1px solid var(--brd);color:var(--tx);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;transition:all .15s}.pag-btn:hover,.pag-btn.on{background:var(--or);color:#fff;border-color:var(--or)}
+
+/* ─── CART ─── */
+.cart-overlay{position:fixed;inset:0;background:rgba(28,25,23,.5);z-index:400;display:none;backdrop-filter:blur(4px)}.cart-overlay.open{display:flex;justify-content:flex-end}
+.cart-panel{background:var(--s1);width:100%;max-width:420px;height:100%;overflow-y:auto;display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(28,25,23,.15)}
+.cart-hdr{padding:20px 20px 16px;border-bottom:1px solid var(--s3);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--s1);z-index:1}
+.cart-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700}
+.xbtn{background:var(--s2);border:1px solid var(--brd);color:var(--tx);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}.xbtn:hover{border-color:var(--rd);color:var(--rd);background:#fef2f2}
+.cart-items{flex:1;padding:12px 20px}.cart-empty{text-align:center;padding:48px 16px;color:var(--mu);font-size:13px}
+.ci{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--s2)}.ci:last-child{border:none}.ci-info{flex:1;min-width:0}.ci-name{font-size:13px;color:var(--dark);margin-bottom:2px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ci-sku{font-size:10px;color:var(--mu);font-family:'Space Grotesk',monospace}
+.ci-level{font-size:9px;padding:2px 7px;border-radius:4px;display:inline-block;margin-top:3px;font-weight:700;letter-spacing:.3px}.ci-level.pub{background:var(--s2);color:var(--tx)}.ci-level.may{background:#fef3c7;color:var(--yw)}.ci-level.dist{background:var(--gr2);color:var(--gr)}.ci-level.promo{background:#fef2f2;color:var(--rd)}
+.ci-price{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--dark);text-align:right;white-space:nowrap}.ci-price .ci-was{font-size:10px;color:var(--mu);text-decoration:line-through;display:block;font-weight:400}
+.ci-qty{display:flex;align-items:center;gap:4px;margin-top:6px}.qty-btn{background:var(--s2);border:1px solid var(--brd);color:var(--dark);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:600}.qty-btn:hover{border-color:var(--or);color:var(--or)}.qty-n{font-weight:700;font-size:13px;min-width:20px;text-align:center}.ci-del{background:transparent;border:none;color:var(--mu);cursor:pointer;font-size:13px;padding:2px 4px;transition:color .15s}.ci-del:hover{color:var(--rd)}
+.cart-ftr{padding:16px 20px;border-top:1px solid var(--s3);background:var(--s1)}.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cart-total-lbl{font-size:13px;color:var(--tx)}.cart-total-val{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--dark)}
+.checkout-btn{width:100%;background:var(--or);color:#fff;border:none;padding:14px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}.checkout-btn:hover{background:var(--or2)}
+.dist-badge{background:var(--gr2);border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;margin-bottom:12px;text-align:center}.dist-badge strong{color:var(--gr);font-size:13px;font-weight:700}.dist-badge p{font-size:11px;color:var(--gr);margin-top:2px}
+.dist-progress{background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:10px 14px;margin-bottom:12px}.dist-progress p{font-size:11px;color:var(--tx);margin-bottom:6px}.dist-bar{height:5px;background:var(--s3);border-radius:3px;overflow:hidden}.dist-bar-fill{height:100%;background:var(--or);border-radius:3px;transition:width .3s}
+
+/* ─── PRODUCT DETAIL ─── */
+.pd-wrap{max-width:900px;margin:0 auto;padding:28px 24px}.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pd-img-box{background:var(--s1);border:1px solid var(--brd);border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:340px;box-shadow:var(--shadow)}.pd-img-box img{max-width:85%;max-height:400px;object-fit:contain;mix-blend-mode:multiply}.pd-img-box .pd-noimg{font-size:80px;color:var(--s3)}
+.pd-brand{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--or);margin-bottom:6px}.pd-name{font-size:22px;font-weight:700;color:var(--dark);line-height:1.25;margin-bottom:10px}.pd-codes{font-size:12px;color:var(--mu);font-family:'Space Grotesk',monospace;margin-bottom:4px}.pd-cat{font-size:12px;color:var(--tx);margin-bottom:20px;cursor:pointer;transition:color .15s}.pd-cat:hover{color:var(--or)}
+.pd-price-box{background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}.pd-price-main{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--dark)}.pd-price-note{font-size:11px;color:var(--mu);margin-top:3px}
+.pd-price-levels{margin-top:16px;border-top:1px solid var(--s3);padding-top:14px;display:flex;flex-direction:column;gap:6px}.lv{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:var(--s2)}.lv-tag{font-size:10px;padding:3px 8px;border-radius:5px;font-weight:700;letter-spacing:.3px}.lv-tag.pub{background:var(--s3);color:var(--tx)}.lv-tag.may{background:#fef3c7;color:var(--yw)}.lv-tag.dist{background:var(--gr2);color:var(--gr)}.lv-price{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}.lv-cond{font-size:10px;color:var(--mu)}
+.pd-desc{background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}.pd-desc h4{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:10px;color:var(--dark)}
+.pd-qty-row{display:flex;align-items:center;gap:10px}.pd-qbtn{background:var(--s2);border:1px solid var(--brd);color:var(--dark);width:44px;height:44px;border-radius:10px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;font-weight:600;transition:all .15s}.pd-qbtn:hover{border-color:var(--or);color:var(--or)}.pd-qnum{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;min-width:32px;text-align:center}.pd-add{flex:1;background:var(--or);color:#fff;border:none;padding:14px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s}.pd-add:hover{background:var(--or2)}
+
+/* ─── OVERLAYS ─── */
+.auth-overlay,.co-overlay{position:fixed;inset:0;background:rgba(28,25,23,.5);z-index:500;display:none;align-items:flex-start;justify-content:center;padding:20px;backdrop-filter:blur(4px);overflow-y:auto}.auth-overlay.open,.co-overlay.open{display:flex}.co-overlay{z-index:600;align-items:flex-start;overflow-y:auto}
+.auth-box,.co-box{background:var(--s1);border-radius:20px;width:100%;overflow:hidden;box-shadow:0 24px 64px rgba(28,25,23,.2)}.auth-box{max-width:400px;margin:auto}.co-box{max-width:520px;margin:auto}
+.auth-hdr,.co-hdr{padding:22px 24px 0;display:flex;align-items:center;justify-content:space-between}.auth-title,.co-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
+.auth-tabs{display:flex;border-bottom:1px solid var(--s3);padding:0 24px;margin-top:14px}.auth-tab{flex:1;text-align:center;padding:12px;font-size:13px;font-weight:700;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}.auth-tab.on{color:var(--or);border-bottom-color:var(--or)}.auth-body,.co-body{padding:24px}
+.step-bar{display:flex;gap:4px;padding:14px 24px;border-bottom:1px solid var(--s3)}.step{flex:1;height:3px;border-radius:2px;background:var(--s3);transition:background .3s}.step.done{background:var(--gr)}.step.on{background:var(--or)}
+/* FORMS */
+.fld{margin-bottom:14px}.fld label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);margin-bottom:6px}.fld input,.fld select,.fld textarea{width:100%;background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:11px 14px;color:var(--dark);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s}.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--or);background:var(--s1)}.fld textarea{resize:vertical;min-height:56px;line-height:1.5}.fld select option{background:var(--s1)}.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ff{grid-column:1/-1}.faction{display:flex;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--s3)}
+.del-opt,.pay-opt{border:2px solid var(--brd);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;background:var(--s1)}.del-opt:hover,.pay-opt:hover{border-color:var(--or)}.del-opt.sel,.pay-opt.sel{border-color:var(--or);background:var(--or3)}
+.del-icon,.pay-icon{font-size:20px;width:28px;flex-shrink:0;text-align:center}.del-info h4,.pay-info h4{font-size:14px;font-weight:700;margin-bottom:2px;color:var(--dark)}.del-info p,.pay-info p{font-size:12px;color:var(--tx)}
+.ibox{border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:13px}.ib-blue{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}.ib-green{background:var(--gr2);border:1px solid #a7f3d0;color:#065f46}.ib-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.bank-row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}.bank-lbl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--bl);min-width:60px;padding-top:2px}.bank-val{font-size:13px;color:var(--dark);font-family:'Space Grotesk',monospace;word-break:break-all}
+.del-box{background:var(--s2);border:1px solid var(--brd);border-radius:12px;padding:16px;margin-bottom:16px}.del-box h4{font-size:13px;font-weight:700;margin-bottom:8px}.del-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--tx)}.del-total{display:flex;justify-content:space-between;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;border-top:1px solid var(--brd);padding-top:8px;margin-top:4px;color:var(--or)}
+.os-box{background:var(--s2);border:1px solid var(--brd);border-radius:12px;padding:16px;margin-bottom:14px}.os-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:var(--tx)}.os-row strong{color:var(--dark)}.os-total{display:flex;justify-content:space-between;border-top:1px solid var(--brd);padding-top:8px;margin-top:6px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}.os-total span{color:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:10px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s}.bor{background:var(--or);color:#fff}.bor:hover{background:var(--or2)}.bout{background:var(--s1);border:1px solid var(--brd);color:var(--tx)}.bout:hover{border-color:var(--or);color:var(--or)}.bwa{background:#25d366;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700}.bwa:hover{background:#1da851}
+.success{text-align:center;padding:32px 20px}.success-ico{font-size:48px;display:block;margin-bottom:14px}.success-ttl{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--gr);margin-bottom:8px}.success-sub{font-size:13px;color:var(--tx);line-height:1.6;margin-bottom:20px}.order-badge{background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:10px 20px;display:inline-block;font-family:'Space Grotesk',monospace;font-size:16px;color:var(--or);font-weight:700;margin-bottom:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;border-radius:12px;padding:12px 20px;z-index:1000;font-size:13px;font-weight:500;box-shadow:0 8px 32px rgba(28,25,23,.25);display:none;align-items:center;gap:8px;white-space:nowrap;max-width:90vw}.toast.show{display:flex}
+.loading{text-align:center;padding:48px;color:var(--mu)}.spin{display:inline-block;width:28px;height:28px;border:3px solid var(--s3);border-top-color:var(--or);border-radius:50%;animation:sp .7s linear infinite;margin-bottom:8px}@keyframes sp{to{transform:rotate(360deg)}}
+.store-footer{background:var(--dark);padding:32px 24px;text-align:center;margin-top:40px}.ft-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;margin-bottom:8px;color:#fff}.ft-brand span{color:var(--or)}.ft-info{font-size:11px;color:rgba(255,255,255,.35);line-height:1.9}
+.saved-data-btn{width:100%;background:var(--gr2);border:1px solid #a7f3d0;color:var(--gr);padding:12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:16px;text-align:center;transition:all .15s}.saved-data-btn:hover{background:#bbf7d0}
+.fact-toggle{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:12px 14px;margin-bottom:14px;cursor:pointer;transition:all .15s}.fact-toggle:hover{border-color:var(--or)}.fact-toggle.on{background:var(--or3);border-color:var(--or)}.fact-check{width:20px;height:20px;border:2px solid var(--brd);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:800;transition:all .15s}.fact-toggle.on .fact-check{background:var(--or);border-color:var(--or);color:#fff}.fact-label{font-size:13px;font-weight:600;color:var(--dark)}.fact-sub{font-size:11px;color:var(--mu)}.fact-fields{display:none;margin-bottom:14px}.fact-fields.show{display:block}
+@media(max-width:700px){.pd-grid{grid-template-columns:1fr}}
+@media(max-width:580px){.fg2{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.tsearch{display:none}.cat-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.user-btn span{display:none}.hero{padding:32px 16px 28px}.infobar{gap:12px;font-size:11px}}
+
+.main-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding-bottom:24px}
+.mcat{background:var(--s1);border:1px solid var(--brd);border-radius:var(--R);padding:22px 16px;text-align:center;cursor:pointer;transition:all .2s}.mcat:hover{border-color:var(--or);transform:translateY(-3px);box-shadow:0 6px 20px rgba(28,25,23,.08)}
+.mcat-icon{width:48px;height:48px;margin:0 auto 10px;background:var(--or3);border-radius:12px;display:flex;align-items:center;justify-content:center}.mcat-icon svg{width:24px;height:24px;stroke:var(--or);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mcat-name{font-family:'Space Grotesk';font-size:14px;font-weight:700;margin-bottom:2px}.mcat-count{font-size:11px;color:var(--mu)}
+.subcats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px 24px;max-width:1200px;margin:0 auto}
+.scat{background:var(--s1);border:1px solid var(--brd);border-radius:10px;padding:14px 12px;text-align:center;cursor:pointer;transition:all .15s;font-size:12px;font-weight:600;color:var(--tx)}.scat:hover{border-color:var(--or);color:var(--or)}.scat-count{font-size:10px;color:var(--mu);margin-top:2px}
+.pd-truper-link{display:inline-flex;align-items:center;gap:6px;background:var(--or3);border:1px solid #fed7aa;color:var(--or);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;margin-bottom:16px;transition:all .15s}.pd-truper-link:hover{background:var(--or);color:#fff}
+.ft-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:24px}.ft-col h4{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:#fff;margin-bottom:12px}.ft-col p,.ft-col a{font-size:12px;color:rgba(255,255,255,.4);line-height:1.8;text-decoration:none}.ft-col a:hover{color:var(--or)}.ft-bottom{text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}.ft-copy{font-size:11px;color:rgba(255,255,255,.25);margin-top:4px}
+@media(max-width:700px){.ft-grid{grid-template-columns:1fr}.main-cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.main-cats{grid-template-columns:repeat(2,1fr)}.subcats-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
+
+/* COTIZADOR */
+.cotiz-overlay{position:fixed;inset:0;background:rgba(28,25,23,.5);z-index:450;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}.cotiz-overlay.open{display:flex}
+.cotiz-box{background:var(--s1);border-radius:20px;width:100%;max-width:700px;margin:auto;box-shadow:0 24px 64px rgba(28,25,23,.2);overflow:hidden}
+.cotiz-hdr{padding:22px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--s3)}.cotiz-title{font-family:'Space Grotesk';font-size:20px;font-weight:700}
+.cotiz-body{padding:24px}
+.cotiz-items{margin-bottom:16px}
+.cotiz-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}.cotiz-row input{background:var(--s2);border:1px solid var(--brd);border-radius:8px;padding:8px 10px;font-size:12px;outline:none;color:var(--dark)}.cotiz-row input:focus{border-color:var(--or)}.cr-sku{flex:2}.cr-qty{width:60px;text-align:center}.cr-info{flex:3;font-size:11px;color:var(--tx);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cr-price{font-family:'Space Grotesk';font-size:13px;font-weight:700;color:var(--or);min-width:80px;text-align:right}.cr-del{background:none;border:none;color:var(--mu);cursor:pointer;font-size:14px;padding:4px}.cr-del:hover{color:var(--rd)}
+.cotiz-add{background:var(--s2);border:1px solid var(--brd);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;color:var(--tx);display:inline-block}.cotiz-add:hover{border-color:var(--or);color:var(--or)}
+.cotiz-total{display:flex;justify-content:space-between;font-family:'Space Grotesk';font-size:18px;font-weight:700;border-top:1px solid var(--s3);padding-top:12px;margin-top:12px;color:var(--or)}
+/* ANNOUNCEMENTS */
+.announce-sec{max-width:1200px;margin:0 auto;padding:0 24px}
+.announce-card{background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--R);padding:14px 18px;margin-bottom:10px;font-size:13px;color:#1e40af;display:flex;align-items:flex-start;gap:10px}.announce-card .ai{font-size:16px;flex-shrink:0;margin-top:1px}.announce-card.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}.announce-card.urgent{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+/* GOOGLE MAP */
+.map-container{width:100%;height:200px;border-radius:10px;border:1px solid var(--brd);margin-bottom:14px;overflow:hidden;background:var(--s2)}
+.tools-bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}.tool-btn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}.tool-btn:hover{border-color:var(--or);color:var(--or);background:rgba(232,89,12,.1)}.tool-btn .ti{font-size:16px}
+@media(max-width:600px){#toolsRow{grid-template-columns:1fr!important}}
+
+/* ─── WHATSAPP FLOTANTE ─── */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa-btn{width:58px;height:58px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.45);cursor:pointer;transition:all .2s;border:none;text-decoration:none;flex-shrink:0}
+.wa-btn:hover{background:#1da851;transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.55)}
+.wa-btn svg{width:30px;height:30px;fill:#fff}
+.wa-bubble{background:var(--dark);color:#fff;padding:10px 16px;border-radius:14px 14px 4px 14px;font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(28,25,23,.25);white-space:nowrap;animation:waPop .3s ease;pointer-events:none}
+.wa-bubble small{display:block;font-size:10px;color:rgba(255,255,255,.45);font-weight:400;margin-top:1px}
+@keyframes waPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.wa-pulse{position:absolute;top:0;right:0;width:14px;height:14px;background:#ef4444;border:2px solid #fff;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.7}}
+
+@media(max-width:580px){.wa-float{bottom:16px;right:16px}}
+
+/* ─── RASTREADOR DE PEDIDO ─── */
+.rastreo-overlay{position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:550;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.rastreo-overlay.open{display:flex}
+.rastreo-box{background:var(--s1);border-radius:20px;width:100%;max-width:480px;box-shadow:0 24px 64px rgba(28,25,23,.2);overflow:hidden}
+.rastreo-hdr{background:var(--dark);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.rastreo-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff}
+.rastreo-title span{color:var(--or)}
+.rastreo-body{padding:24px}
+.rastreo-row{display:flex;gap:8px;margin-bottom:20px}
+.rastreo-input{flex:1;background:var(--s2);border:2px solid var(--brd);border-radius:12px;padding:13px 16px;font-size:15px;font-family:'Space Grotesk',monospace;color:var(--dark);outline:none;letter-spacing:.5px;transition:border-color .15s;text-transform:uppercase}
+.rastreo-input:focus{border-color:var(--or);background:var(--s1)}
+.rastreo-input::placeholder{text-transform:none;letter-spacing:0;color:var(--mu);font-family:'Inter',sans-serif;font-size:13px}
+.rastreo-btn{background:var(--or);color:#fff;border:none;border-radius:12px;padding:13px 20px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;white-space:nowrap}
+.rastreo-btn:hover{background:var(--or2)}
+.rastreo-result{display:none}
+.rastreo-result.show{display:block}
+.rastreo-code{font-family:'Space Grotesk',monospace;font-size:22px;font-weight:700;color:var(--or);margin-bottom:4px}
+.rastreo-cliente{font-size:13px;color:var(--tx);margin-bottom:20px}
+.rastreo-steps{display:flex;flex-direction:column;gap:0;position:relative;padding-left:28px}
+.rastreo-steps::before{content:'';position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:var(--s3)}
+.rastreo-step{display:flex;align-items:flex-start;gap:14px;padding:10px 0;position:relative}
+.rs-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--brd);background:var(--s1);flex-shrink:0;position:absolute;left:-28px;top:10px;display:flex;align-items:center;justify-content:center;font-size:10px;z-index:1;transition:all .3s}
+.rs-dot.done{background:var(--gr);border-color:var(--gr);color:#fff}
+.rs-dot.active{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 0 0 4px rgba(232,89,12,.15)}
+.rs-dot.cancel{background:var(--rd);border-color:var(--rd);color:#fff}
+.rs-info{padding-top:6px}
+.rs-label{font-size:13px;font-weight:700;color:var(--mu)}
+.rs-label.done,.rs-label.active{color:var(--dark)}
+.rs-label.cancel{color:var(--rd)}
+.rs-sub{font-size:11px;color:var(--mu);margin-top:1px}
+.rastreo-notfound{text-align:center;padding:20px;color:var(--rd);font-size:13px;font-weight:600}
+.rastreo-notfound span{font-size:28px;display:block;margin-bottom:6px}
+.rastreo-extra{margin-top:18px;background:var(--s2);border:1px solid var(--brd);border-radius:12px;padding:14px 16px;font-size:12px;color:var(--tx);display:flex;flex-direction:column;gap:4px}
+.rastreo-extra strong{color:var(--dark);font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;margin-bottom:4px;display:block}
+@media(max-width:500px){.rastreo-row{flex-direction:column}.rastreo-btn{width:100%}}
+
+/* ─── KITS DE PROYECTO ─── */
+.kits-overlay{position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:550;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}
+.kits-overlay.open{display:flex}
+.kits-box{background:var(--s1);border-radius:20px;width:100%;max-width:600px;margin:auto;box-shadow:0 24px 64px rgba(28,25,23,.2);overflow:hidden}
+.kits-hdr{background:var(--dark);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.kits-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff}.kits-title span{color:var(--or)}
+.kits-body{padding:24px;max-height:75vh;overflow-y:auto}
+.kits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.kit-card{background:var(--s2);border:2px solid var(--brd);border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .15s}
+.kit-card:hover,.kit-card.sel{border-color:var(--or);background:var(--or3)}
+.kc-icon{font-size:28px;margin-bottom:6px}.kc-name{font-size:12px;font-weight:700;color:var(--dark)}.kc-count{font-size:10px;color:var(--mu);margin-top:2px}
+.kit-detail{display:none}.kit-detail.show{display:block}
+.kit-detail-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kit-back{background:var(--s2);border:1px solid var(--brd);color:var(--tx);padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}.kit-back:hover{border-color:var(--or);color:var(--or)}
+.kit-name-big{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--dark)}
+.kit-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--s2)}.kit-item:last-child{border:none}
+.ki-img{width:44px;height:44px;background:#fafaf8;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.ki-img img{max-width:90%;max-height:90%;object-fit:contain;mix-blend-mode:multiply}
+.ki-info{flex:1;min-width:0}.ki-name{font-size:12px;font-weight:600;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ki-sku{font-size:10px;color:var(--mu);font-family:'Space Grotesk',monospace}.ki-qty{font-size:10px;color:var(--tx);margin-top:2px}
+.ki-price{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--or);white-space:nowrap}
+.kit-add-all{width:100%;background:var(--or);color:#fff;border:none;padding:14px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px;transition:background .15s}.kit-add-all:hover{background:var(--or2)}
+.kit-total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--s3);margin-top:8px}
+.kit-total-lbl{font-size:12px;color:var(--tx)}.kit-total-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--dark)}
+
+/* ─── CALCULADORAS ─── */
+.calc-overlay{position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:550;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}
+.calc-overlay.open{display:flex}
+.calc-box{background:var(--s1);border-radius:20px;width:100%;max-width:460px;margin:auto;box-shadow:0 24px 64px rgba(28,25,23,.2);overflow:hidden}
+.calc-hdr{background:var(--dark);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.calc-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff}.calc-title span{color:var(--or)}
+.calc-body{padding:24px}
+.calc-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.calc-tab{background:var(--s2);border:1px solid var(--brd);color:var(--tx);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}.calc-tab:hover,.calc-tab.on{background:var(--or);border-color:var(--or);color:#fff}
+.calc-panel{display:none}.calc-panel.on{display:block}
+.calc-fld{margin-bottom:14px}.calc-fld label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.calc-fld input,.calc-fld select{width:100%;background:var(--s2);border:1.5px solid var(--brd);border-radius:10px;padding:11px 14px;color:var(--dark);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s}.calc-fld input:focus,.calc-fld select:focus{border-color:var(--or);background:var(--s1)}
+.calc-btn{width:100%;background:var(--dark);color:#fff;border:none;padding:13px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;transition:background .15s}.calc-btn:hover{background:var(--or)}
+.calc-result{display:none;margin-top:16px;background:var(--or3);border:1.5px solid #fed7aa;border-radius:14px;padding:18px}
+.calc-result.show{display:block}
+.calc-result-num{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--or);line-height:1}
+.calc-result-lbl{font-size:13px;color:var(--tx);margin-top:4px;font-weight:600}
+.calc-result-note{font-size:11px;color:var(--mu);margin-top:8px;line-height:1.6}
+
+/* ─── MÁS VENDIDOS ─── */
+.mv-pos{position:absolute;top:8px;left:8px;background:var(--or);color:#fff;font-size:9px;font-weight:800;padding:3px 8px;border-radius:5px;letter-spacing:.3px;z-index:1}
+
+/* ─── AUTOCOMPLETE ─── */
+.ac-drop{position:absolute;top:100%;left:0;right:0;background:var(--s1);border:1px solid var(--brd);border-radius:0 0 12px 12px;box-shadow:0 8px 24px rgba(28,25,23,.12);z-index:400;max-height:320px;overflow-y:auto;display:none}
+.ac-drop.open{display:block}
+.ac-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--s2);transition:background .1s}
+.ac-item:last-child{border:none}
+.ac-item:hover{background:var(--or3)}
+.ac-img{width:36px;height:36px;background:#fafaf8;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.ac-img img{max-width:90%;max-height:90%;object-fit:contain;mix-blend-mode:multiply}
+.ac-info{flex:1;min-width:0}
+.ac-name{font-size:12px;font-weight:600;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-sub{font-size:10px;color:var(--mu);font-family:'Space Grotesk',monospace}
+.ac-price{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:var(--or);white-space:nowrap}
+.ac-none{padding:14px;font-size:12px;color:var(--mu);text-align:center}
+
+/* ─── COMPARTIR PRODUCTO ─── */
+.share-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'Inter',sans-serif}
+.share-wa{background:#25d366;color:#fff}.share-wa:hover{background:#1da851}
+.share-copy{background:var(--s2);border:1px solid var(--brd);color:var(--tx)}.share-copy:hover{border-color:var(--or);color:var(--or)}
+
+/* ─── PRODUCTOS RELACIONADOS ─── */
+.related-sec{max-width:900px;margin:0 auto;padding:24px 24px 32px}
+.related-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-bottom:14px;color:var(--dark)}
+.related-title span{color:var(--or)}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+
+/* ─── COMPARADOR ─── */
+.comp-bar{position:fixed;bottom:0;left:0;right:0;background:var(--dark);padding:12px 24px;display:none;align-items:center;gap:12px;z-index:390;box-shadow:0 -4px 20px rgba(28,25,23,.2);flex-wrap:wrap}
+.comp-bar.show{display:flex}
+.comp-slot{background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.2);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px;min-width:140px;flex:1;max-width:200px}
+.comp-slot.filled{border-style:solid;border-color:var(--or);background:rgba(232,89,12,.1)}
+.comp-slot-img{width:32px;height:32px;background:#fff;border-radius:6px;overflow:hidden;flex-shrink:0}
+.comp-slot-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.comp-slot-name{font-size:11px;color:#fff;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comp-slot-del{background:transparent;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:14px;padding:2px}.comp-slot-del:hover{color:var(--rd)}
+.comp-btn-cmp{background:var(--or);color:#fff;border:none;padding:10px 20px;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s}.comp-btn-cmp:hover{background:var(--or2)}
+.comp-btn-cmp:disabled{background:rgba(255,255,255,.15);cursor:not-allowed}
+.comp-bar-label{font-size:11px;color:rgba(255,255,255,.4);font-weight:600;white-space:nowrap}
+.comp-overlay{position:fixed;inset:0;background:rgba(28,25,23,.6);z-index:600;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}
+.comp-overlay.open{display:flex}
+.comp-box{background:var(--s1);border-radius:20px;width:100%;max-width:900px;margin:auto;box-shadow:0 24px 64px rgba(28,25,23,.25);overflow:hidden}
+.comp-hdr{background:var(--dark);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.comp-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff}.comp-title span{color:var(--or)}
+.comp-table{width:100%;border-collapse:collapse;font-size:13px}
+.comp-table th{background:var(--s2);padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);border-bottom:2px solid var(--s3)}
+.comp-table td{padding:12px 16px;border-bottom:1px solid var(--s2);vertical-align:top}
+.comp-table tr:last-child td{border:none}
+.comp-table td:first-child{font-weight:600;color:var(--tx);font-size:11px;width:120px;background:var(--s2)}
+.comp-win{color:var(--gr);font-weight:700}
+.comp-add-btn{width:100%;background:var(--or);color:#fff;border:none;padding:10px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px;transition:background .15s}.comp-add-btn:hover{background:var(--or2)}
+
+/* ─── LISTA DE OBRA ─── */
+.obra-overlay{position:fixed;inset:0;background:rgba(28,25,23,.55);z-index:550;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(4px)}
+.obra-overlay.open{display:flex}
+.obra-box{background:var(--s1);border-radius:20px;width:100%;max-width:620px;margin:auto;box-shadow:0 24px 64px rgba(28,25,23,.2);overflow:hidden}
+.obra-hdr{background:var(--dark);padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+.obra-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:#fff}.obra-title span{color:var(--or)}
+.obra-body{padding:24px}
+.obra-ta{width:100%;background:var(--s2);border:1.5px solid var(--brd);border-radius:12px;padding:14px;font-size:13px;font-family:'Space Grotesk',monospace;color:var(--dark);outline:none;resize:vertical;min-height:140px;line-height:1.7;transition:border-color .15s}
+.obra-ta:focus{border-color:var(--or);background:var(--s1)}
+.obra-hint{font-size:11px;color:var(--mu);margin-top:6px;line-height:1.6}
+.obra-result{margin-top:16px;display:none}.obra-result.show{display:block}
+.obra-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;margin-bottom:6px}
+.obra-ok{background:var(--gr2);border:1px solid #a7f3d0}
+.obra-miss{background:#fef2f2;border:1px solid #fecaca}
+.obra-row-img{width:36px;height:36px;background:#fff;border-radius:6px;overflow:hidden;flex-shrink:0}
+.obra-row-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.obra-row-info{flex:1;min-width:0}
+.obra-row-name{font-size:12px;font-weight:700;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obra-row-sku{font-size:10px;color:var(--mu);font-family:'Space Grotesk',monospace}
+.obra-row-qty{font-size:11px;color:var(--tx);margin-top:1px}
+.obra-row-price{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--or);white-space:nowrap}
+.obra-miss-label{font-size:12px;color:var(--rd);font-weight:600}
+.obra-add-all{width:100%;background:var(--or);color:#fff;border:none;padding:13px;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;transition:background .15s}.obra-add-all:hover{background:var(--or2)}
+
+/* ─── ADMIN STOCK BADGE ─── */
+.stock-alert{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:14px 16px;margin-bottom:16px;display:none}
+.stock-alert.show{display:block}
+.stock-alert-title{font-size:13px;font-weight:700;color:var(--rd);margin-bottom:8px}
+.stock-item{font-size:12px;color:var(--rd);padding:3px 0;display:flex;justify-content:space-between}
+
+/* ─── FIX MAPA LEAFLET DENTRO DE MODAL ─── */
+#mapContainer{position:relative;z-index:0;isolation:isolate}
+#leafletMap{position:relative;z-index:0}
+.co-overlay .leaflet-pane,.co-overlay .leaflet-top,.co-overlay .leaflet-bottom{z-index:auto!important}
+.co-overlay .leaflet-tile-pane{z-index:200!important}
+.co-overlay .leaflet-marker-pane,.co-overlay .leaflet-shadow-pane{z-index:300!important}
+.co-overlay .leaflet-popup-pane{z-index:400!important}
+.co-overlay .leaflet-control-container{z-index:500!important;position:relative}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="logo" id="logoBtn"><div class="logo-icon">G</div><div class="brand">El Gigante <span>del Bajio</span><small>Distribuidor Truper · Irapuato</small></div></div><div class="tsearch" style="position:relative"><input id="topSearch" placeholder="Buscar producto, codigo o clave..." autocomplete="off"><button id="topSearchBtn">Buscar</button><div class="ac-drop" id="acDrop"></div></div><div class="top-right"><button class="dm-btn" id="dmBtn" title="Modo oscuro" onclick="toggleDarkMode()">🌙</button><button class="user-btn" id="userBtn">👤 <span id="userLabel">Mi cuenta</span></button><button class="cart-btn" id="cartOpenBtn">🛒 <span class="cart-n" id="cartCount">0</span></button></div></div>
+<div class="infobar"><span>📍 Irapuato, Gto.</span><span>🕐 Lun-Sab 10am-6pm</span><span>🚚 Envio gratis en Irapuato</span><span>⭐ <b>+$4,000 = Precio Distribuidor</b></span><span>📱 462 111 1797</span></div>
+
+<div class="view on" id="homeView"><div class="hero"><div class="hero-content"><div class="hero-badge">✦ DISTRIBUIDOR AUTORIZADO TRUPER</div><div class="hero-title">Tu ferreteria <span>de confianza</span></div><div class="hero-sub">15,387 productos de las mejores marcas al mejor precio</div><div class="hero-addr">📍 Av. Juan Jose Torres Landa 371, Alvaro Obregon, 36530 Irapuato, Gto.</div><div class="hero-tags"><span class="htag">Truper</span><span class="htag">Pretul</span><span class="htag">Foset</span><span class="htag">Volteck</span><span class="htag">Fiero</span><span class="htag">Hermex</span><span class="htag">Expert</span></div><div class="tools-bar">
+<div class="tool-btn" onclick="openCotiz()"><span class="ti">📋</span> Cotizador PDF</div>
+<div class="tool-btn" onclick="document.getElementById('skuInput').focus()"><span class="ti">🔍</span> Busqueda rapida</div>
+<div class="tool-btn" onclick="openRastreo()"><span class="ti">📦</span> Rastrear pedido</div>
+<div class="tool-btn" onclick="openKits()"><span class="ti">🧰</span> Kits de proyecto</div>
+<div class="tool-btn" onclick="openCalc()"><span class="ti">📐</span> Calculadoras</div>
+<div class="tool-btn" onclick="openObra()"><span class="ti">📝</span> Lista de obra</div>
+</div>
+<div class="sku-box"><div class="sku-box-title">Busqueda rapida por codigo</div><div class="sku-row"><input class="sku-input" id="skuInput" placeholder="Ej: 10012 o M-20B" autocomplete="off" spellcheck="false"><button class="sku-btn" id="skuBtn">Agregar</button></div><div class="sku-result" id="skuResult"></div></div></div></div>
+<div style="max-width:1200px;margin:0 auto;padding:20px 24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px" id="toolsRow">
+<button onclick="openCotiz()" style="display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:18px 22px;cursor:pointer;font-size:15px;font-weight:700;color:var(--dark);box-shadow:var(--shadow);transition:all .2s;font-family:'Space Grotesk',sans-serif;text-align:left" onmouseover="this.style.borderColor='var(--or)'" onmouseout="this.style.borderColor='var(--brd)'"><span style="font-size:28px">📋</span><span>Cotizador<br><small style="font-weight:500;color:var(--tx);font-size:12px">Genera tu cotizacion en PDF</small></span></button>
+<div id="announceSection" style="background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);overflow:hidden"><div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);margin-bottom:8px">📢 Comunicados</div><div id="announceContent" style="font-size:13px;color:var(--tx)">Sin anuncios por el momento</div></div>
+</div>
+<div class="home-sec"><div class="sec-hdr"><div class="sec-title">Ofertas <span>activas</span></div></div><div class="offers-scroll" id="offersGrid"></div></div>
+<div class="home-sec" id="mvSection" style="display:none"><div class="sec-hdr"><div class="sec-title">Lo mas <span>vendido</span></div><span class="sec-more" onclick="goCategory('')">Ver todo</span></div><div class="pgrid" id="mvGrid" style="padding-bottom:24px"></div></div>
+<div class="hist-sec" id="histSection" style="display:none"><div class="sec-hdr" style="margin-bottom:14px"><div class="sec-title">Vistos <span>recientemente</span></div><span class="sec-more" onclick="clearHistory()">Limpiar</span></div><div class="hist-scroll" id="histGrid"></div></div>
+<div class="home-sec"><div class="sec-hdr"><div class="sec-title">Categorias</div></div><div class="main-cats" id="mainCats"><div class="loading"><div class="spin"></div><div>Cargando...</div></div></div></div>
+<div class="store-footer"><div class="ft-grid"><div class="ft-col"><h4>Contacto</h4><p>📍 Av. Juan Jose Torres Landa 371, Alvaro Obregon, 36530 Irapuato, Gto.</p><p>📱 WhatsApp: <a href="https://wa.me/524621111797">462 111 1797</a></p><p>🕙 Lun-Sab 10am - 6pm</p></div><div class="ft-col"><h4>Siguenos</h4><p id="ftSocial"></p></div><div class="ft-col"><h4>Informacion</h4><p>Distribuidor autorizado Truper</p><p style="margin-top:8px"><a href="admin_panel.html" style="opacity:.3">🔐 Admin</a></p></div></div><div class="ft-bottom"><div class="ft-brand">El Gigante <span>del Bajio</span></div><div class="ft-copy">© 2025 El Gigante del Bajio</div></div></div></div>
+<div class="view" id="catalogView"><div class="breadcrumb"><span class="bc-back" id="bcBackCat">←</span><span class="bc-home" id="bcHome">Inicio</span><span class="bc-sep">›</span><span class="bc-cur" id="bcCur"></span></div><div class="filterbar"><input class="fi" id="catSearch" placeholder="Buscar en esta categoria..."><select class="fsel" id="brandSel"><option value="">Todas las marcas</option></select><span class="rcount" id="rCount"></span></div><div class="grid-wrap"><div class="pgrid" id="catGrid2"></div></div><div class="pagination" id="catPag"></div></div>
+<div class="view" id="searchView"><div class="breadcrumb"><span class="bc-back" id="bcBackSearch">←</span><span class="bc-home" id="bcHomeSearch">Inicio</span><span class="bc-sep">›</span><span class="bc-cur">Resultados</span></div><div class="filterbar"><span class="rcount" id="srCount"></span></div><div class="grid-wrap"><div class="pgrid" id="srGrid"></div></div><div class="pagination" id="srPag"></div></div>
+<div class="view" id="subcatView"><div class="breadcrumb"><span class="bc-back" id="bcBackSubcat">←</span><span class="bc-home" id="bcHomeSubcat">Inicio</span><span class="bc-sep">›</span><span class="bc-cur" id="bcSubcatName"></span></div><div class="subcats-grid" id="subcatsGrid"></div></div>
+<div class="view" id="detailView"><div class="breadcrumb"><span class="bc-back" id="bcBackDetail">←</span><span class="bc-home" id="bcHomeDetail">Inicio</span><span class="bc-sep">›</span><span class="bc-cur" id="bcDetailCat" style="cursor:pointer"></span><span class="bc-sep">›</span><span class="bc-cur" id="bcDetailName"></span></div><div class="pd-wrap"><div class="pd-grid"><div class="pd-img-box" id="pdImgBox"><img id="pdImg" src="" alt=""></div><div class="pd-info"><div class="pd-brand" id="pdBrand"></div><div class="pd-name" id="pdName"></div><div class="pd-codes" id="pdCodes"></div><div class="pd-cat" id="pdCat"></div><div class="pd-price-box" id="pdPriceBox"></div><div class="pd-desc" id="pdDesc"></div><div class="pd-qty-row"><button class="pd-qbtn" id="pdMinus">−</button><div class="pd-qnum" id="pdQtyNum">1</div><button class="pd-qbtn" id="pdPlus">+</button><button class="pd-add" id="pdAdd">Agregar al carrito</button></div><div class="share-row"><button class="share-btn share-wa" onclick="shareProductWA()">💬 Compartir por WhatsApp</button><button class="share-btn share-copy" onclick="copyProductLink()">🔗 Copiar info</button><button class="share-btn share-copy" id="compAddBtn" onclick="addToCompare()">⚖️ Comparar</button></div></div></div></div><div class="related-sec"><div class="related-title">Productos <span>relacionados</span></div><div class="related-grid" id="relatedGrid"></div></div></div>
+
+
+<!-- BARRA COMPARADOR -->
+<div class="comp-bar" id="compBar">
+  <span class="comp-bar-label">⚖️ Comparando:</span>
+  <div class="comp-slot" id="compSlot0"><span style="font-size:11px;color:rgba(255,255,255,.3)">Slot 1 vacío</span></div>
+  <div class="comp-slot" id="compSlot1"><span style="font-size:11px;color:rgba(255,255,255,.3)">Slot 2 vacío</span></div>
+  <div class="comp-slot" id="compSlot2"><span style="font-size:11px;color:rgba(255,255,255,.3)">Slot 3 vacío</span></div>
+  <button class="comp-btn-cmp" id="compBtnCmp" onclick="openComparador()" disabled>Comparar</button>
+  <button class="comp-btn-cmp" style="background:rgba(255,255,255,.1)" onclick="clearCompare()">Limpiar</button>
+</div>
+
+<!-- MODAL COMPARADOR -->
+<div class="comp-overlay" id="compOverlay" onclick="if(event.target===this)closeComparador()">
+  <div class="comp-box">
+    <div class="comp-hdr">
+      <div class="comp-title">⚖️ Comparar <span>productos</span></div>
+      <button class="xbtn" onclick="closeComparador()">✕</button>
+    </div>
+    <div style="overflow-x:auto;padding:20px">
+      <table class="comp-table" id="compTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LISTA DE OBRA -->
+<div class="obra-overlay" id="obraOverlay" onclick="if(event.target===this)closeObra()">
+  <div class="obra-box">
+    <div class="obra-hdr">
+      <div class="obra-title">📝 Lista de <span>obra</span></div>
+      <button class="xbtn" onclick="closeObra()">✕</button>
+    </div>
+    <div class="obra-body">
+      <textarea class="obra-ta" id="obraTxt" placeholder="Pega aquí tu lista de materiales. Puedes usar cualquier formato:&#10;&#10;Ej:&#10;10 desarmadores planos&#10;5 pinzas electricista&#10;20 codos CPVC 1/2&#10;martillo 16mm&#10;cinta teflón x3&#10;flexómetro 5m"></textarea>
+      <div class="obra-hint">Escribe o pega tu lista — una línea por producto. El sistema busca automáticamente en el catálogo.</div>
+      <button class="calc-btn" style="margin-top:12px" onclick="procesarObra()">🔍 Buscar en catálogo</button>
+      <div class="obra-result" id="obraResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- KITS DE PROYECTO -->
+<div class="kits-overlay" id="kitsOverlay" onclick="if(event.target===this)closeKits()">
+  <div class="kits-box">
+    <div class="kits-hdr">
+      <div class="kits-title">🧰 Kits de <span>proyecto</span></div>
+      <button class="xbtn" onclick="closeKits()">✕</button>
+    </div>
+    <div class="kits-body">
+      <div id="kitsGridWrap">
+        <div style="font-size:13px;color:var(--tx);margin-bottom:16px">Selecciona un kit para ver los productos y agregarlos todos al carrito de una vez.</div>
+        <div class="kits-grid" id="kitsGrid"></div>
+      </div>
+      <div class="kit-detail" id="kitDetail">
+        <div class="kit-detail-hdr">
+          <button class="kit-back" onclick="showKitsGrid()">← Kits</button>
+          <div class="kit-name-big" id="kitDetailName"></div>
+        </div>
+        <div id="kitItemsList"></div>
+        <div class="kit-total-row">
+          <span class="kit-total-lbl">Total estimado (precio publico)</span>
+          <span class="kit-total-val" id="kitTotalVal">$0</span>
+        </div>
+        <button class="kit-add-all" onclick="addKitToCart()">🛒 Agregar kit completo al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULADORAS DE PROYECTO -->
+<div class="calc-overlay" id="calcOverlay" onclick="if(event.target===this)closeCalc()">
+  <div class="calc-box">
+    <div class="calc-hdr">
+      <div class="calc-title">📐 Calculadoras de <span>proyecto</span></div>
+      <button class="xbtn" onclick="closeCalc()">✕</button>
+    </div>
+    <div class="calc-body">
+      <div class="calc-tabs">
+        <div class="calc-tab on" onclick="switchCalc('led',this)">💡 Iluminacion LED</div>
+        <div class="calc-tab" onclick="switchCalc('cable',this)">⚡ Cable electrico</div>
+        <div class="calc-tab" onclick="switchCalc('piso',this)">🏠 Piso/Azulejo</div>
+        <div class="calc-tab" onclick="switchCalc('tubo',this)">🔧 Tuberia</div>
+      </div>
+
+      <!-- LED INTELIGENTE -->
+      <div class="calc-panel on" id="cp-led">
+        <div class="calc-fld"><label>Tipo de instalacion</label>
+          <select id="l-tipo" onchange="updateLedOptions()">
+            <option value="techo-casa">Techo — Casa / cuarto</option>
+            <option value="techo-local">Techo — Local / negocio</option>
+            <option value="techo-bodega">Techo — Bodega / taller</option>
+            <option value="pared-exterior">Pared exterior — Fachada / jardin</option>
+            <option value="pared-alta">Pared alta — Nave / almacen</option>
+          </select>
+        </div>
+        <div class="calc-fld"><label>Ancho del area (metros)</label><input type="number" id="l-ancho" placeholder="Ej: 4" min="0.5" step="0.5"></div>
+        <div class="calc-fld"><label>Largo del area (metros)</label><input type="number" id="l-largo" placeholder="Ej: 6" min="0.5" step="0.5"></div>
+        <div class="calc-fld" id="l-altura-wrap"><label>Altura de montaje (metros)</label>
+          <select id="l-altura">
+            <option value="2.5">2.5m — techo estandar</option>
+            <option value="3">3m — techo alto</option>
+            <option value="4">4m — nave o bodega</option>
+            <option value="5">5m o mas</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcLED()">Calcular luminarios necesarios</button>
+        <div class="calc-result" id="r-led" style="background:var(--s1);border:1.5px solid var(--brd);padding:16px;margin-top:16px;border-radius:14px">
+          <div id="led-result-content"></div>
+        </div>
+      </div>
+
+      <!-- Cable -->
+      <div class="calc-panel" id="cp-cable">
+        <div class="calc-fld"><label>Longitud del recorrido (metros)</label><input type="number" id="c-long" placeholder="Ej: 15" min="1" step="1"></div>
+        <div class="calc-fld"><label>Uso principal</label>
+          <select id="c-uso">
+            <option value="iluminacion">Iluminacion (focos, lampara)</option>
+            <option value="contacto">Contactos / tomacorrientes</option>
+            <option value="cocina">Cocina / electrodomesticos</option>
+            <option value="ac">Aire acondicionado / equipo pesado</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcCable()">Calcular calibre y metros</button>
+        <div class="calc-result" id="r-cable">
+          <div class="calc-result-num" id="rn-cable"></div>
+          <div class="calc-result-lbl" id="rl-cable"></div>
+          <div class="calc-result-note" id="rno-cable"></div>
+        </div>
+      </div>
+
+      <!-- Piso -->
+      <div class="calc-panel" id="cp-piso">
+        <div class="calc-fld"><label>Ancho del area (metros)</label><input type="number" id="pi-ancho" placeholder="Ej: 3.5" min="0.1" step="0.1"></div>
+        <div class="calc-fld"><label>Largo del area (metros)</label><input type="number" id="pi-largo" placeholder="Ej: 4.2" min="0.1" step="0.1"></div>
+        <div class="calc-fld"><label>Tamano de la pieza</label>
+          <select id="pi-pieza">
+            <option value="0.09">30x30 cm</option>
+            <option value="0.16" selected>40x40 cm</option>
+            <option value="0.25">50x50 cm</option>
+            <option value="0.36">60x60 cm</option>
+            <option value="1">100x100 cm (1m²)</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcPiso()">Calcular piezas necesarias</button>
+        <div class="calc-result" id="r-piso">
+          <div class="calc-result-num" id="rn-piso"></div>
+          <div class="calc-result-lbl" id="rl-piso"></div>
+          <div class="calc-result-note" id="rno-piso"></div>
+        </div>
+      </div>
+
+      <!-- Tuberia -->
+      <div class="calc-panel" id="cp-tubo">
+        <div class="calc-fld"><label>Longitud total del recorrido (metros)</label><input type="number" id="t-long" placeholder="Ej: 20" min="1" step="1"></div>
+        <div class="calc-fld"><label>Tipo de instalacion</label>
+          <select id="t-tipo">
+            <option value="agua-fria">Agua fria (1/2 pulgada)</option>
+            <option value="agua-caliente">Agua caliente (1/2 pulgada)</option>
+            <option value="drenaje-2">Drenaje 2 pulgadas</option>
+            <option value="drenaje-4">Drenaje 4 pulgadas (principal)</option>
+            <option value="riego">Riego / jardin (3/4 pulgada)</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="calcTubo()">Calcular tubos necesarios</button>
+        <div class="calc-result" id="r-tubo">
+          <div class="calc-result-num" id="rn-tubo"></div>
+          <div class="calc-result-lbl" id="rl-tubo"></div>
+          <div class="calc-result-note" id="rno-tubo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RASTREADOR DE PEDIDO -->
+<div class="rastreo-overlay" id="rastreoOverlay" onclick="if(event.target===this)closeRastreo()">
+  <div class="rastreo-box">
+    <div class="rastreo-hdr">
+      <div class="rastreo-title">📦 Rastrear <span>pedido</span></div>
+      <button class="xbtn" onclick="closeRastreo()">✕</button>
+    </div>
+    <div class="rastreo-body">
+      <div class="rastreo-row">
+        <input class="rastreo-input" id="rastreoInput" placeholder="Ej: EC-1234567890" maxlength="20" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter')buscarPedido()">
+        <button class="rastreo-btn" onclick="buscarPedido()">Buscar</button>
+      </div>
+      <div class="rastreo-result" id="rastreoResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="cotiz-overlay" id="cotizOverlay">
+  <div class="cotiz-box">
+    <div class="cotiz-hdr"><div class="cotiz-title">Cotizador de productos</div><button class="xbtn" id="cotizClose">✕</button></div>
+    <div class="cotiz-body">
+      <div style="font-size:12px;color:var(--tx);margin-bottom:14px">Agrega productos por clave o codigo para generar una cotizacion en PDF</div>
+      <div class="cotiz-items" id="cotizItems"></div>
+      <div style="display:flex;gap:8px;margin-bottom:16px">
+        <input id="cotizInput" class="fi" style="flex:1" placeholder="Escribe clave o codigo y presiona Enter">
+        <button class="btn bor" onclick="cotizAddFromInput()" style="padding:8px 16px">+ Agregar</button>
+      </div>
+      <div class="cotiz-total"><span>Total estimado:</span><span id="cotizTotal">$0.00</span></div>
+      <div class="faction">
+        <button class="btn bout" onclick="closeCotiz()">Cerrar</button>
+        <button class="btn bor" onclick="cotizDownloadPDF()" style="flex:1;justify-content:center">Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cart-overlay" id="cartOverlay"><div class="cart-panel"><div class="cart-hdr"><div class="cart-title">Tu carrito</div><button class="xbtn" id="cartCloseBtn">✕</button></div><div class="cart-items" id="cartItems"><div class="cart-empty">Tu carrito esta vacio</div></div><div class="cart-ftr" id="cartFtr" style="display:none"><div id="distStatus"></div><div class="cart-total-row"><div class="cart-total-lbl">Subtotal (<span id="cartItemCount">0</span> art.)</div><div class="cart-total-val">$<span id="cartSubtotal">0.00</span></div></div><button class="checkout-btn" id="checkoutBtn">Finalizar pedido →</button></div></div></div>
+<div class="auth-overlay" id="authOverlay"><div class="auth-box"><div class="auth-hdr"><div class="auth-title" id="authTitle">Mi cuenta</div><button class="xbtn" id="authClose">✕</button></div><div class="auth-tabs" id="authTabs"><div class="auth-tab on" data-tab="login">Iniciar sesion</div><div class="auth-tab" data-tab="register">Registrarse</div></div><div class="auth-body" id="authBody"></div></div></div>
+<div class="co-overlay" id="coOverlay"><div class="co-box"><div class="co-hdr"><div class="co-title" id="coTitle">Pedido</div><button class="xbtn" id="coClose">✕</button></div><div class="step-bar"><div class="step on" id="si1"></div><div class="step" id="si2"></div><div class="step" id="si3"></div><div class="step" id="si4"></div></div><div class="co-body" id="coBody"></div></div></div>
+<div class="toast" id="toastEl"><span id="toastTxt"></span></div>
+<script>
+
+// ── COTIZADOR ──
+var cotizItems=[];
+function openCotiz(){document.getElementById('cotizOverlay').classList.add('open');document.body.style.overflow='hidden';renderCotiz()}
+function closeCotiz(){document.getElementById('cotizOverlay').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('cotizClose').onclick=closeCotiz;
+document.getElementById('cotizOverlay').onclick=function(e){if(e.target===this)closeCotiz()};
+document.getElementById('cotizInput').onkeydown=function(e){if(e.key==='Enter')cotizAddFromInput()};
+
+function cotizAddFromInput(){
+  var v=document.getElementById('cotizInput').value.trim();if(!v)return;
+  var p=findProduct(v);
+  if(!p){toast('Producto no encontrado: '+v);return}
+  var existing=cotizItems.find(function(x){return x.sku===p[1]});
+  if(existing){existing.qty++;} 
+  else{cotizItems.push({sku:p[1],code:p[0],name:p[2],price:p[8],brand:p[5],qty:1})}
+  document.getElementById('cotizInput').value='';
+  renderCotiz();toast('+ '+p[1]);
+}
+function cotizRemove(idx){cotizItems.splice(idx,1);renderCotiz()}
+function cotizQty(idx,d){cotizItems[idx].qty=Math.max(1,cotizItems[idx].qty+d);renderCotiz()}
+
+function renderCotiz(){
+  var h='',total=0;
+  cotizItems.forEach(function(it,i){
+    var sub=it.price*it.qty;total+=sub;
+    h+='<div class="cotiz-row">'
+      +'<div class="cr-sku" style="font-family:monospace;font-size:11px;min-width:80px">'+it.code+' | '+it.sku+'</div>'
+      +'<div style="display:flex;align-items:center;gap:4px"><button class="cr-del" onclick="cotizQty('+i+',-1)">−</button><span style="font-weight:700;font-size:12px;min-width:20px;text-align:center">'+it.qty+'</span><button class="cr-del" onclick="cotizQty('+i+',1)">+</button></div>'
+      +'<div class="cr-info">'+it.name.substring(0,40)+'</div>'
+      +'<div class="cr-price">$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'
+      +'<button class="cr-del" onclick="cotizRemove('+i+')">✕</button></div>';
+  });
+  document.getElementById('cotizItems').innerHTML=h||'<div style="color:var(--mu);text-align:center;padding:20px;font-size:13px">Agrega productos para cotizar</div>';
+  document.getElementById('cotizTotal').textContent='$'+total.toLocaleString('es-MX',{minimumFractionDigits:2});
+}
+
+function cotizDownloadPDF(){
+  if(!cotizItems.length){toast('Agrega productos primero');return}
+  var doc=new jspdf.jsPDF();
+  // Header
+  doc.setFontSize(18);doc.setFont('helvetica','bold');
+  doc.text('EL GIGANTE DEL BAJIO',20,20);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');
+  doc.text('Distribuidor Autorizado Truper | Irapuato, Gto.',20,27);
+  doc.text('Av. Juan Jose Torres Landa 371, Alvaro Obregon, 36530',20,32);
+  doc.text('WhatsApp: 462 111 1797 | Lun-Sab 10am-6pm',20,37);
+  // Line
+  doc.setDrawColor(232,89,12);doc.setLineWidth(0.5);doc.line(20,40,190,40);
+  // Cotizacion info
+  doc.setFontSize(14);doc.setFont('helvetica','bold');
+  doc.text('COTIZACION',20,50);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');
+  var fecha=new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+  doc.text('Fecha: '+fecha,20,56);
+  doc.text('Folio: COT-'+Date.now().toString().slice(-6),120,56);
+  if(sesion){doc.text('Cliente: '+sesion.nombre,20,62);doc.text('Tel: '+sesion.tel,120,62)}
+  // Table
+  var rows=cotizItems.map(function(it){
+    return[it.code,it.sku,it.name.substring(0,40),it.brand,it.qty,'$'+it.price.toLocaleString('es-MX',{minimumFractionDigits:2}),'$'+(it.price*it.qty).toLocaleString('es-MX',{minimumFractionDigits:2})];
+  });
+  var total=cotizItems.reduce(function(s,i){return s+i.price*i.qty},0);
+  doc.autoTable({
+    startY:sesion?68:62,
+    head:[['Codigo','Clave','Descripcion','Marca','Cant','P.Unit','Subtotal']],
+    body:rows,
+    foot:[['','','','','','TOTAL:','$'+total.toLocaleString('es-MX',{minimumFractionDigits:2})]],
+    styles:{fontSize:8,cellPadding:3},
+    headStyles:{fillColor:[232,89,12],textColor:255,fontStyle:'bold'},
+    footStyles:{fillColor:[245,245,240],textColor:[28,25,23],fontStyle:'bold'},
+    theme:'grid'
+  });
+  // Footer
+  var finalY=doc.lastAutoTable.finalY+15;
+  doc.setFontSize(8);doc.setTextColor(150);
+  doc.text('Esta cotizacion es informativa y no representa un compromiso de venta.',20,finalY);
+  doc.text('Precios sujetos a cambio sin previo aviso. Vigencia: 7 dias.',20,finalY+5);
+  doc.text('IVA incluido en los precios mostrados.',20,finalY+10);
+  doc.save('cotizacion_gigante_'+new Date().toISOString().slice(0,10)+'.pdf');
+  toast('PDF descargado');
+}
+
+// ── ANNOUNCEMENTS ──
+
+// ── MAPA INTERACTIVO ──
+function addMapToCheckout(){
+  var dW=document.getElementById('dW');
+  if(!dW||dW.style.display==='none'){var mc=document.getElementById('mapContainer');if(mc)mc.style.display='none';return}
+  var existing=document.getElementById('mapContainer');
+  if(existing){existing.style.display='';return}
+  var wrap=document.createElement('div');wrap.id='mapContainer';
+  wrap.style.cssText='margin-bottom:14px;position:relative;z-index:0;isolation:isolate';
+  wrap.innerHTML='<div id="leafletMap" style="width:100%;height:200px;border-radius:10px;border:1px solid var(--brd);position:relative;z-index:0"></div><div class="fhint" style="margin-top:6px">Haz clic en el mapa para marcar tu ubicacion. La direccion se llenara automaticamente.</div>';
+  dW.after(wrap);
+  setTimeout(function(){
+    var map=L.map('leafletMap',{zoomControl:true}).setView([20.6769,-101.3563],14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
+    var tp=map.getPane('tilePane');if(tp)tp.style.zIndex='200';
+    var mp=map.getPane('markerPane');if(mp)mp.style.zIndex='600';
+    var pp=map.getPane('popupPane');if(pp)pp.style.zIndex='700';
+    var marker=L.marker([20.6769,-101.3563],{draggable:true}).addTo(map);
+    marker.bindPopup('Arrastra el marcador a tu ubicacion').openPopup();
+    function updateAddr(lat,lng){
+      fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lng+'&format=json&accept-language=es')
+        .then(function(r){return r.json()})
+        .then(function(data){
+          if(data.display_name){
+            var addr=data.display_name.split(',').slice(0,4).join(', ');
+            var dD=document.getElementById('dD');
+            if(dD&&!dD.value)dD.value=addr;
+          }
+        }).catch(function(){});
+    }
+    marker.on('dragend',function(e){var p=e.target.getLatLng();updateAddr(p.lat,p.lng)});
+    map.on('click',function(e){marker.setLatLng(e.latlng);updateAddr(e.latlng.lat,e.latlng.lng)});
+    var dD=document.getElementById('dD');
+    if(dD){
+      var geoTimer;
+      dD.addEventListener('input',function(){
+        clearTimeout(geoTimer);
+        var q=this.value.trim();
+        if(q.length<8)return;
+        geoTimer=setTimeout(function(){
+          fetch('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(q+', Irapuato, Guanajuato, Mexico')+'&format=json&limit=1')
+            .then(function(r){return r.json()})
+            .then(function(data){
+              if(data.length){
+                var lat=parseFloat(data[0].lat),lon=parseFloat(data[0].lon);
+                marker.setLatLng([lat,lon]);
+                map.setView([lat,lon],16);
+              }
+            }).catch(function(){});
+        },1000);
+      });
+    }
+  },300);
+}
+
+
+
+var WA='524621111797',STORE_ADDR='Av. Juan Jose Torres Landa 371, Alvaro Obregon, 36530 Irapuato, Gto.',STORE_HOURS='Lun-Sab 10am-6pm',DIST_THRESHOLD=4000,PAGE=48;
+var catalog=[],cart={},curCat='',curList=[],curPage=1,srList=[],srPage=1,pdSku=null,pdQty=1,coStep=1,oData={},prevView='homeView',ecCounter=parseInt(localStorage.getItem('gb_ec')||'1000'),sesion=null;
+function getClientes(){try{return JSON.parse(localStorage.getItem('gb_clientes')||'[]')}catch(e){return[]}}
+function saveClientes(c){localStorage.setItem('gb_clientes',JSON.stringify(c))}
+function getSesion(){try{var s=JSON.parse(localStorage.getItem('gb_sesion')||'null');if(s)sesion=s;return s}catch(e){return null}}
+function setSesion(c){sesion=c;localStorage.setItem('gb_sesion',JSON.stringify(c));updateUserBtn()}
+function logout(){sesion=null;localStorage.removeItem('gb_sesion');updateUserBtn();toast('Sesion cerrada')}
+function updateUserBtn(){var b=document.getElementById('userBtn'),l=document.getElementById('userLabel');if(sesion){b.className='user-btn logged';l.textContent=sesion.nombre.split(' ')[0]}else{b.className='user-btn';l.textContent='Mi cuenta'}}
+function getClientMonthlyTotal(cid){try{var o=JSON.parse(localStorage.getItem('gb_orders')||'[]'),n=new Date(),m=n.getMonth(),y=n.getFullYear(),t=0;o.forEach(function(x){if(x.clientId===cid){var d=new Date(x.fecha);if(d.getMonth()===m&&d.getFullYear()===y)t+=x.total}});return t}catch(e){return 0}}
+
+// ── PROMO ENGINE ──
+function getActivePromos(){try{return JSON.parse(localStorage.getItem('gb_promos')||'[]').filter(function(p){if(!p.activa)return false;if(p.fin&&new Date(p.fin)<new Date())return false;return true})}catch(e){return[]}}
+function getPromoForProduct(sku,code){
+  var promos=getActivePromos();
+  for(var i=0;i<promos.length;i++){
+    var p=promos[i],porc=parseInt(p.porc)||0;
+    if(porc<=0)continue;
+    if(p.skus&&p.skus.length>0){for(var j=0;j<p.skus.length;j++){var s=(p.skus[j]+'').trim().toUpperCase();if(s&&(s===sku.toUpperCase()||s===code))return porc}continue}
+    if(p.catFiltro){var ct=null;for(var k=0;k<catalog.length;k++){if(catalog[k][1]===sku){ct=catalog[k];break}}if(ct&&ct[4]===p.catFiltro)return porc;continue}
+    var tl=(p.titulo||'').toLowerCase();var brs=['truper','pretul','foset','volteck','fiero','hermex','expert'];var mb=null;for(var b=0;b<brs.length;b++){if(tl.indexOf(brs[b])>-1){mb=brs[b];break}}
+    if(mb){var ct2=null;for(var k=0;k<catalog.length;k++){if(catalog[k][1]===sku){ct2=catalog[k];break}}if(ct2&&ct2[5].toLowerCase()===mb)return porc;continue}
+    return porc;
+  }
+  return 0;
+}
+
+// ── PRICING ENGINE ──
+function calcularNivelPrecio(uid,carro){
+  var pubT=0;Object.values(carro).forEach(function(i){pubT+=i.pubPrice*i.qty});
+  var mT=uid?getClientMonthlyTotal(uid):0,gDist=(pubT>=DIST_THRESHOLD)||(mT>=DIST_THRESHOLD);
+  var r={globalLevel:gDist?'dist':'pub',monthlyTotal:mT,pubTotal:pubT,items:{}};
+  Object.values(carro).forEach(function(i){
+    var lv='may',pr=i.mayPrice;
+    // Check promo first
+    var promoDisc=getPromoForProduct(i.sku,i.code||'');
+    if(promoDisc>0){
+      var promoPrice=Math.round(i.pubPrice*(1-promoDisc/100)*100)/100;
+      // Promo might be better or worse than dist/may
+      if(gDist&&i.distPrice<promoPrice){lv='dist';pr=i.distPrice}
+      else{lv='promo';pr=promoPrice}
+    }else if(gDist){lv='dist';pr=i.distPrice}
+    else if(i.qty>=i.caja&&i.caja>1){lv='may';pr=i.mayPrice}
+    r.items[i.sku]={level:lv,price:pr};
+  });return r}
+function getPricingInfo(){return calcularNivelPrecio(sesion?sesion.id:null,cart)}
+
+var ICONS={'Bombas para agua':'💧','Grifería':'🚿','Herramienta de mano':'🔨','Desarmadores':'🪛','Llaves y juegos':'🔧','Candados':'🔒','Luminarios LED':'💡','Escaleras':'🪜','Pintura y accesorios':'🎨','Martillos':'🔨','Cajas de herramientas':'🧰','Soldadura':'🔥','Jardineria':'🌱','Cables eléctricos':'🔌','Medición y trazo':'📏','Cerraduras de pomo y cerrojos':'🔐','Abrazaderas':'🔩','Compresores':'💨'};
+var MUNIS=[{n:'Irapuato',c:0},{n:'Salamanca',c:50},{n:'Silao',c:50},{n:'Romita',c:30},{n:'Abasolo',c:60},{n:'Pueblo Nuevo',c:30},{n:'Jaral del Progreso',c:40},{n:'Huanimaro',c:50},{n:'Valle de Santiago',c:70},{n:'Cortazar',c:60},{n:'Villagran',c:70},{n:'Celaya',c:80},{n:'Leon',c:80},{n:'Guanajuato',c:90},{n:'San Francisco del Rincon',c:80},{n:'Purisima del Rincon',c:80},{n:'Penjamo',c:100},{n:'Cueramaro',c:80},{n:'Manuel Doblado',c:90},{n:'Moroleon',c:120},{n:'Uriangato',c:120},{n:'Yuriria',c:90},{n:'Dolores Hidalgo',c:130},{n:'San Miguel de Allende',c:130},{n:'Salvatierra',c:100},{n:'Acambaro',c:120},{n:'Queretaro',c:150},{n:'Aguascalientes',c:180},{n:'San Luis de la Paz',c:160},{n:'Otro municipio (cotizar)',c:-1}];
+var REGIMENES=['601 - General de Ley PM','605 - Sueldos y Salarios','606 - Arrendamiento','612 - PF con Act. Empresariales','616 - Sin Obligaciones Fiscales','625 - RESICO','626 - RESICO PF'];
+var USOS_CFDI=['G01 - Adquisicion de mercancias','G03 - Gastos en general','I01 - Construcciones','P01 - Por definir','S01 - Sin efectos fiscales'];
+var MAIN_CATS={"Plomería y Jardín":["Grifería","Conexiones y niples galvanizadas","Accesorios para baño","Conexiones CPVC","Conexiones de PPR","Fumigadores (refacciones)","Válvulas de latón","Conexiones soldables de cobre","Refacciones de carretillas","Accesorios para WC","Conexiones de manguera para jardín","Conexiones de PVC","Conexiones de latón y accesorios para gas","Tubería y conexiones PE-AL-PE","Carretillas nacionales y Latam","Mangueras flexibles para WC, FOSET","Mangueras flexibles para gas, FOSET","Conexiones plásticas para manguera","Mangueras de jardín armadas","Aspersores","Abrazaderas","Mangueras de jardín en rollo","Mangueras flexibles para lavabo y fregadero, FOSET","Accesorios para baños públicos","Cementos y limpiadores para PVC y CPVC","Chiflones y pistolas de riego","Cortatubo y avellanadores","Escobas para jardín nacionales","Tubos flexibles metálicos y conectores","Asientos para WC","Mangueras flexibles para boiler, FOSET","Fumigadores jardineros y de mochila","Tubos de cobre","Mangueras de PVC para gas","Tubos de PVC","Válvulas de CPVC","Válvulas de PVC","Accesorios para tinaco","Rastrillos nacionales","Porta mangueras","Válvulas para cilindros y tanques estacionarios","Termocoples","Mangueras flexibles para lavadora, FOSET","Tubos de CPVC","Tubos de PPR","Abrazaderas para toma domiciliaria","Dobladores de tubo","Fumigadores domésticos y atomizadores","Válvulas de ABS"],"Ferretería General":["Respaldos de inventario para exhibidores","Tornillos, tuercas y arandelas","Cajas de repuesto","Pijas","Brocas para metal","Lonas","Guantes","Matracas y accesorios","Pistolas para pintar (refacciones y accesorios)","Exhibidores monoproducto","Taquetes metálicos","Accesorios de cerrajería","Racks sin producto","Ménsulas y repisas","Mangos de repuesto","Tableros exhibidores","Cardas","Prensas y sargentos","Brocas SDS","Escaleras","Pintura y barniz en aerosol","Machuelos y tarrajas","Brochas y cepillos para pintor","Discos de lija","Artículos de limpieza","Brocas para concreto","Cuerdas y rafias","Linternas","Básculas","Discos abrasivos","Rodillos para pintar","Grapas y clavos para engrapadoras y clavadoras neumáticas","Accesorios neumáticos","Flexómetros","Goggles y lentes","Piolas","Gatos hidráulicos y mecánicos","Lijas","Llanas y flotas","Rodajas","Remaches en bolsa","Impermeables y ponchos","Blísters con clavos y tornillería","Espátulas","Muestrarios","Brocas para madera","Video vigilancia CCTV","Cautines y accesorios","Grilletes y tensores","Cucharas de albañil","Pistolas para pintar","Polipastos","Discos de diamante","Accesorios para soldar","Azadones de ojo","Clavos para concreto","Juegos para mecánico, TRUPER","Marros nacionales","Caretas, gafas y protectores","Bandas de lija","Cadenas","Clavos para madera","Lubricantes, aceites y grasas","Pijas en blíster","Resumideros","Tarjas","Mallas mosquiteras","Discos laminados","Exhibidores tipo góndola","Refacciones para calentadores solares","Accesorios para closet","Serruchos","Protección respiratoria","Cutters y exactos","Extractores para mecánico","Taquetes plásticos y madera","Armellas y alcayatas","Guardapolvos","Ruedas para diablo","Bandolas","Baterías","Correderas de cajón","Cadenas y correas para perro","Cintas de aislar y silicón","Diablos de carga","Fajas y correas para carga","Botas","Brocas planas","Formones y gurbias","Luz de noche","Cadenas de plástico","Cintas de teflón y pasta sella roscas","Estantes","Perfiles unicanal","Repuesto cortador de azulejo","Separadores de loseta","Tornillos de banco","Accesorios para pintar","Calentadores de agua a gas","Cintas antiderrapantes","Mecheros y boquillas de gas","Selladores","Toldos sombra","Bieldos nacionales","Brocas escalonadas","Cintas de empaque","Cortadores de azulejo","Engrapadoras y clavadoras neumáticas","Equipo de taller automotriz","Eslingas, correas y cuerdas para remolque","Filtros y purificadores para agua","Parrillas de empotrar","Plantillas para zapatos","Plomadas","Graseras y aceiteras","Masking tape","Accesorios de unión","Accesorios para auto","Clavillos, tachuelas y chinches","Letreros de piso y de señalización","Malacates","Poliductos","Tenazas","Antenas para T.V.","Brocas para vidrio","Campanas extractoras","Cortapernos","Engrapadoras","Ganchos para perfocel","Muebles de baño","Adaptadores de latón para poliducto","Azadones de zanco","Cepillos carpintero","Cintas para ducto","Contracanastas y canastillas","Cortapernos (repuestos)","Hilo para albañil","Probadores de voltaje","Racks con producto","Remachadoras","Sujetadores","Tensores elásticos y redes de carga","Alambre galvanizado","Anzuelos para pescar","Coladeras","Mallas ciclónicas","Pistolas para pegamento de silicón","Ruedas flap","Tornillos en blíster","Centros de carga","Cepillos de alambre","Cintas de montaje","Cintas largas","Copas de desbaste","Estética automotriz","Hilos para pesca","Paneles y cabeceras","Protección Solar","Serruchos jardineros","Timbres","Brocas multimaterial","Calentadores de agua de inmersión","Cargadores de baterías para autos","Cavadores nacionales y Latam","Destapacaños","Electrodos","Flotadores","Multímetros","Protección auditiva","Punto de Venta","Reguladores de voltaje y no breaks","Canaletas y cajas plásticas","Catálogos","Inversores de corriente","Mallas hexagonales","Medidores de aire","Overoles","Protección Corporal","Protectores faciales","Raspadores con cuchilla","Tirolera","Alambre de púas y concertinas","Botes integrales","Calentadores de agua solares","Gabinetes metálicos","Gavetas de plástico","Parrillas a gas","Pistolas calafateadoras","Productos para panel de yeso","Rayador, volteador, jalador y esquineros","Adaptadores para discos","Afiladores","Cepillo (refacciones)","Cilindros y tanques estacionarios","Clavos alfilerillos","Copas de diamante","Encendedores de gas","Espumas expansivas","Extractores de aire","Mazos de hule","Organizadores para baño y cocina","Raspadores","Rodilleras","Temporizadores","Tiralíneas","Ventosas para vidrio","Accesorios mototool","Grapas para alambre de púas","Kit de instalación CFE","Piedras de asentar","Refacciones para limpiador de vapor","Revolvedores","Adhesivos y fijadores","Berbiquíes","Estopas","Garden hoses USA","Juegos mixtos de brocas","Mallas borregueras","Martelinas","Microalambres","Pigmentos para cementos","Reguladores de gas","Selladoras de impulso","Series de luces","Troles de carga","Adaptadores de hule negro","Alambre recocido","Cepillos industriales, TRUPER EXPERT","Cinchos de acero inoxidable","Cintas de aluminio","Colas de pato","Colgadores caimán","Cortadores de vidrio","Cubiertas para auto","Destornilladores Inalámbricos, 3.6V","Detectores de billetes","Extintores","Fundas","Ganchos multiusos para colgar","Hoces","Lápices y crayones","Patas para mueble","Películas elásticas","Plastiprotectores","Protectores para sillas","Trampas para ratones","Básculas para baño","Embudos plásticos","Extractores de tornillos","Guadañas","Juegos de plantillas para uniones ocultas","Mesas y burros de trabajo","Odómetros","Pisones nacionales","Raspadores de lechada","Taburetes","Ventiladores","Ahoyadora / motoperforadora","Amarradores de varillas","Asadores","Bailarinas compactadoras","Contador manual","Control de insectos","Cortasetos","Limpiadores de vapor","Malla plafón","Pigtail con tuerca izquierda","Pintura esmalte","Pinturas en aerosol (componentes)","Revolvedora de Concreto","Tableros despachador","Vibrador de concreto"],"Máquinas y Equipo":["Refacciones para máquinas portátiles","Carbones para máquinas","Bombas para agua","Máquinas inalámbricas","Carburadores","Brocas (fresas) para router","Accesorios para desbrozadora","Hidrolavadoras accesorios","Refacciones para aspiradoras","Accesorios máquinas","Refacciones para máquinas de combustión","Bombas para agua (refacciones)","Baterías y cargadores de máquinas","Hilos para desbrozadora","Máquinas de soldar","Refacciones para sopladoras","Compresores","Mangueras para compresor","Máquinas estacionarias","Mangueras para motobombas","Compresores (refacciones)","Refacciones para máquinas estacionarias","Generadores","Aspiradoras","Desbrozadoras","Máquinas de jardín inalámbricas","Ruedas para esmeril","Soldaduras","Hidrolavadoras","Motobombas","Bombas de aire","Aspiradoras para auto","Sopladoras","Esmeriles de banco","Motores a gasolina","Bombas de extracción","Soportes para esmeriladora y taladro"],"Eléctrico":["Artefactos eléctricos, VOLTECK","Luminarios LED","Máquinas portátiles con cable","Tubos y accesorios Conduit, VOLTECK","Extensiones eléctricas","Lámparas de LED","Luminarios, VOLTECK LAIT","Cinchos de plástico y de contacto","Cables conductores","Focos LED tipo bulbo","Céspoles, contras, extensiones y casquillos","Focos ahorradores","Portalámparas","Accesorios para cable","Cables de acero","Multicontactos en barra y de figuras","Conexiones roscables de cobre y bronce","Multicontactos y adaptadores","Clavijas y contactos","Arneses y cables de protección","Grapas para cable, VOLTECK","Interruptores termomagnéticos","Cable para televisión y accesorios","Chalupas y cajas de registro","Cables conductores, VOLTECK BASIC","Parrillas eléctricas","Focos de halógeno","Fusibles, VOLTECK","Lámparas incandescentes","Motores eléctricos","Cable primario","Tiras de LED, VOLTECK","Regaderas eléctricas","Sensores, VOLTECK","Fusibles, capuchones y terminales, VOLTECK","Soportes para T.V. y monitores, VOLTECK","Cable para bocina","Cables conductores uso rudo, VOLTECK","Cables pasa corriente","Cortadores de cable y suajadora","Guías para cable","Lámparas de trabajo y taller","Flotadores eléctricos","Lámparas de emergencia","Cables desnudos","Lámparas de escritorio y regletas con sensor de movimiento","Interruptores, VOLTECK","Extensiones de bambú","Interruptores de seguridad, VOLTECK"],"Herramientas":["Dados y accesorios 1/2'","Desarmadores","Llaves y juegos","Puntas para desarmador","Candados","Dados y accesorios 3/8'","Pinzas","Limas","Palas nacionales","Dados y accesorios 3/4'","Dados y accesorios 1/4'","Martillos","Hachas nacionales","Cinceles y punzones","Machetes","Discos de sierra","Tijeras para electricista, sastre, casa y oficina","Brocasierras bimetálicas","Llaves hexagonales y torx","Cajas de herramientas","Llaves ajustables","Pinzas de presión","Podadoras (refacciones y accesorios)","Llaves de jardín","Brocasierras diamante","Barretas, grifas y cuñas nacionales","Tijeras a dos manos y cortadores de ramas altas","Cuchillos","Motosierras accesorios y refacciones","Seguetas para caladora","Tijeras para poda a una mano nacional","Juegos de herramientas, PRETUL","Broqueros y llaves","Pinzas pela cables, corta cables y para electrónica","Zapapicos y talachos nacionales y Latam","Escuadras","Herramientas neumáticas","Porta herramientas","Llaves angulares","Mangueras, nivel e industrial","Llaves de empotrar para regadera","LLaves stilson","Niveles","Equipos de corte y soldadura","Llaves de cruz y de artillería","Navajas","Tijeras para hojalatero","Herramientas automotrices","Herramientas de jardín nacional","Maletas y mochilas portaherramientas","Máquinas duplicadora llaves (refacciones)","Limas rotativas","Motosierras","Tijeras, alicates y cortador de uñas","Arcos para seguetas","Cinceles SDS","Niveles láser, medidores y detectores","Escuadras magnéticas","Seguetas para sierra sable","Cajas para dinero, para llaves y buzones","Herramientas para niños","Termofusora y dados","Verniers y calibradores","Llaves de cadena, banda y universal para filtros de aceite","Pinzas porta electrodo y para tierra","Llaveros","Arcos jardineros nacionales","Herramientas agrícolas","Podadoras","Puntas montadas","Barras de palanca","Brocasierras carburo de tungsteno","Brocasierras, PRETUL","Muebles para herramienta","Puntas pol","Seguetas para arco","Herramientas forestales","Llaves para plomero","Máquina duplicadora de llaves","Multiherramientas","Juegos de herramientas, TRUPER"],"Cerrajería y Seguridad":["Bisagras","Perillas y jaladeras","Cerraduras de pomo y cerrojos","Chalecos de Seguridad","Cerraduras de sobreponer","Cerraduras para entrada principal","Pasadores para puerta","Zapatos de seguridad","Cerraduras de manija","Seguridad vial","Cascos de seguridad","Cerraduras de barra","Cerraduras para muebles","Cajas de seguridad"],"Promocionales":["Artículos promocionales"]};
+var CAT_ICONS={'Herramientas':'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>','Eléctrico':'<svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>','Máquinas y Equipo':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>','Cerrajería y Seguridad':'<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>','Plomería y Jardín':'<svg viewBox="0 0 24 24"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="3"/></svg>','Ferretería General':'<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>','Promocionales':'<svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'};
+var CAT_IMGS={'Herramientas':'MAC-18','Eléctrico':'REF-400L','Máquinas y Equipo':'COMP-12S','Cerrajería y Seguridad':'CM-45P','Plomería y Jardín':'KUM-45','Ferretería General':'GU-635','Promocionales':'BANCO'};
+
+
+
+window.addEventListener('load',function(){getSesion();updateUserBtn();setTimeout(function(){if(typeof CAT==='undefined'){document.getElementById('mainCats').innerHTML='<div style="color:var(--rd);grid-column:1/-1;padding:20px;text-align:center"><b>Error: catalog_data.js no encontrado</b></div>';return}catalog=CAT;buildHome()},60)});
+function buildHome(){var br={};for(var i=0;i<catalog.length;i++){if(catalog[i][5])br[catalog[i][5]]=1}var bSel=document.getElementById('brandSel');Object.keys(br).sort().forEach(function(b){bSel.appendChild(new Option(b,b))});renderMainCats();renderOffers();renderMasVendidos();renderHistory()}
+function renderMainCats(){var order=['Herramientas','El\u00e9ctrico','M\u00e1quinas y Equipo','Cerrajer\u00eda y Seguridad','Plomer\u00eda y Jard\u00edn','Ferreter\u00eda General','Promocionales'];var h='';order.forEach(function(name){var subs=MAIN_CATS[name]||[];var total=0;subs.forEach(function(s){for(var i=0;i<catalog.length;i++){if(catalog[i][4]===s)total++}});var imgSku=CAT_IMGS[name];var imgUrl=imgSku?'https://www.truper.com/media/import/imagenes/'+imgSku.replace(/\//g,'%2F')+'.jpg':'';var imgHtml=imgUrl?'<img src="'+imgUrl+'" style="width:42px;height:42px;object-fit:contain;mix-blend-mode:multiply" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">':'';h+='<div class="mcat" data-main="'+name+'"><div class="mcat-icon" style="position:relative;display:flex;align-items:center;justify-content:center">'+imgHtml+'<div style="display:'+(imgUrl?'none':'flex')+';align-items:center;justify-content:center;width:100%;height:100%">'+(CAT_ICONS[name]||'')+'</div></div><div class="mcat-name">'+name+'</div><div class="mcat-count">'+total+' productos</div></div>'});document.getElementById('mainCats').innerHTML=h}
+function renderOffers(){
+  var promos=getActivePromos();
+  if(!promos.length){document.getElementById('offersGrid').innerHTML='<div style="color:var(--mu);padding:24px;font-size:13px">Configura ofertas desde el Panel Admin →</div>';return}
+  var h='';promos.forEach(function(promo){
+    var matches=[],porc=parseInt(promo.porc)||0;
+    if(promo.skus&&promo.skus.length){promo.skus.forEach(function(s){var p=catalog.find(function(x){return x[1]===s||x[0]===s||x[1].toUpperCase()===s.toUpperCase()});if(p)matches.push(p)})}
+    else if(promo.catFiltro){matches=catalog.filter(function(x){return x[4]===promo.catFiltro}).slice(0,8)}
+    else{var tl=(promo.titulo||'').toLowerCase();var br=['truper','pretul','foset','volteck','fiero','hermex','expert'];var mb=null;for(var bi=0;bi<br.length;bi++){if(tl.indexOf(br[bi])>-1){mb=br[bi];break}}if(mb){matches=catalog.filter(function(x){return x[5].toLowerCase()===mb}).slice(0,6)}else{matches=catalog.slice(0,4)}}
+    var endDate=promo.fin?new Date(promo.fin):null;
+    matches.forEach(function(p){
+      var url='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';
+      var orig=p[3],offer=porc>0?Math.round(orig*(1-porc/100)*100)/100:orig;
+      var tid='t_'+p[1].replace(/[^a-zA-Z0-9]/g,'');
+      h+='<div class="ofc" data-sku="'+p[1].replace(/"/g,'&quot;')+'"><div class="ofc-img"><img src="'+url+'" onerror="this.style.display=\'none\'" loading="lazy">'+(porc>0?'<div class="ofc-badge">−'+porc+'%</div>':'<div class="ofc-badge" style="background:var(--or)">'+promo.titulo+'</div>')+'</div><div class="ofc-body"><div class="ofc-name">'+p[2].substring(0,48)+'</div><div class="ofc-prices"><span class="ofc-now">$'+offer.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span>'+(porc>0?'<span class="ofc-was">$'+orig.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span>':'')+'</div>'+(endDate?'<div class="ofc-timer" id="'+tid+'"></div>':'')+'</div></div>';
+    });
+    if(endDate){setTimeout(function(){matches.forEach(function(p){var tid='t_'+p[1].replace(/[^a-zA-Z0-9]/g,''),el=document.getElementById(tid);if(!el)return;function upd(){var df=endDate-new Date();if(df<=0){el.textContent='Oferta terminada';return}var d=Math.floor(df/864e5),hr=Math.floor(df%864e5/36e5),mn=Math.floor(df%36e5/6e4);el.textContent='⏱ '+(d>0?d+'d ':'')+(hr>0?hr+'h ':'')+ mn+'m';setTimeout(upd,6e4)}upd()})},100)}
+  });
+  document.getElementById('offersGrid').innerHTML=h;
+  document.getElementById('offersGrid').addEventListener('click',function(e){var c=e.target.closest('.ofc[data-sku]');if(c)openDetail(c.getAttribute('data-sku'))});
+}
+
+function showView(id){var cur=document.querySelector('.view.on');if(cur)prevView=cur.id;document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function goBack(){showView(prevView||'homeView')}
+document.getElementById('logoBtn').onclick=function(){showView('homeView')};
+['bcHome','bcHomeSearch','bcHomeDetail'].forEach(function(i){document.getElementById(i).onclick=function(){showView('homeView')}});
+['bcBackCat','bcBackSearch','bcBackDetail'].forEach(function(i){document.getElementById(i).onclick=goBack});
+document.getElementById('mainCats').addEventListener('click',function(e){var mc=e.target.closest('[data-main]');if(mc)openMainCat(mc.getAttribute('data-main'))});
+function openMainCat(name){var subs=MAIN_CATS[name]||[];document.getElementById('bcSubcatName').textContent=name;var cats={};for(var i=0;i<catalog.length;i++){if(subs.indexOf(catalog[i][4])>-1)cats[catalog[i][4]]=(cats[catalog[i][4]]||0)+1}var sorted=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});document.getElementById('subcatsGrid').innerHTML=sorted.map(function(s){return'<div class="scat" data-cat="'+s.replace(/"/g,'&quot;')+'">'+s+'<div class="scat-count">'+cats[s]+' prod.</div></div>'}).join('');showView('subcatView')}
+document.getElementById('bcBackSubcat').onclick=goBack;document.getElementById('bcHomeSubcat').onclick=function(){showView('homeView')};
+document.addEventListener('click',function(e){var sc=e.target.closest('.scat[data-cat]');if(sc)goCategory(sc.getAttribute('data-cat'))});
+document.getElementById('topSearchBtn').onclick=doSearch;document.getElementById('topSearch').onkeydown=function(e){if(e.key==='Enter')doSearch()};
+function doSearch(){var q=document.getElementById('topSearch').value.trim().toLowerCase();if(!q)return;srList=catalog.filter(function(p){return p[0].toLowerCase().indexOf(q)>-1||p[1].toLowerCase().indexOf(q)>-1||p[2].toLowerCase().indexOf(q)>-1||p[5].toLowerCase().indexOf(q)>-1});document.getElementById('srCount').textContent=srList.length.toLocaleString()+' resultados';showView('searchView');renderGrid(srList,1,'srGrid','srPag','srCount')}
+function goCategory(cat){curCat=cat;document.getElementById('bcCur').textContent=cat;curList=cat?catalog.filter(function(p){return p[4]===cat}):catalog.slice();var bSel=document.getElementById('brandSel');while(bSel.options.length>1)bSel.remove(1);var br={};curList.forEach(function(p){if(p[5])br[p[5]]=1});Object.keys(br).sort().forEach(function(b){bSel.appendChild(new Option(b,b))});document.getElementById('catSearch').value='';document.getElementById('brandSel').value='';showView('catalogView');renderGrid(curList,1,'catGrid2','catPag','rCount')}
+document.getElementById('catSearch').oninput=filterCat;document.getElementById('brandSel').onchange=filterCat;
+function filterCat(){var q=document.getElementById('catSearch').value.toLowerCase(),br=document.getElementById('brandSel').value;var base=curCat?catalog.filter(function(p){return p[4]===curCat}):catalog.slice();renderGrid(base.filter(function(p){return(!q||p[0].indexOf(q)>-1||p[1].toLowerCase().indexOf(q)>-1||p[2].toLowerCase().indexOf(q)>-1)&&(!br||p[5]===br)}),1,'catGrid2','catPag','rCount')}
+function renderGrid(list,page,gid,pid,cid){var t=list.length,s=(page-1)*PAGE,sl=list.slice(s,Math.min(s+PAGE,t));document.getElementById(cid).textContent=t.toLocaleString()+' productos';var h='';sl.forEach(function(p){var sku=p[1],url='https://www.truper.com/media/import/imagenes/'+sku.replace(/\//g,'%2F')+'.jpg',ic=cart[sku]?' added':'',at=cart[sku]?'✓ En carrito':'+ Agregar';var promoDisc=getPromoForProduct(sku,p[0]);var priceHtml,origP=p[8];if(promoDisc>0){var pp=Math.round(origP*(1-promoDisc/100)*100)/100;priceHtml='<div class="pc-price pc-promo-price">$'+pp.toLocaleString('es-MX',{minimumFractionDigits:2})+' <span class="pc-promo-was">$'+origP.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div>'}else{priceHtml='<div class="pc-price">$'+origP.toLocaleString('es-MX',{minimumFractionDigits:2})+' <small>MXN</small></div>'}h+='<div class="pc" data-sku="'+sku.replace(/"/g,'&quot;')+'"><div class="pc-img"><img src="'+url+'" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'"><div class="pc-noimg">🔧</div></div><div class="pc-body"><div class="pc-brand">'+p[5]+'</div><div class="pc-name">'+p[2].substring(0,55)+'</div><div class="pc-codes">'+p[0]+' · '+sku+'</div>'+priceHtml+'<button class="add-btn'+ic+'" data-sku="'+sku.replace(/"/g,'&quot;')+'">'+at+'</button></div></div>'});document.getElementById(gid).innerHTML=h||'<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--mu)">Sin resultados</div>';var pgs=Math.ceil(t/PAGE),ph='';if(pgs>1){var a=Math.max(1,page-3),b=Math.min(pgs,page+3);if(page>1)ph+='<button class="pag-btn" data-page="'+(page-1)+'" data-grid="'+gid+'" data-pag="'+pid+'" data-count="'+cid+'">← Ant</button>';if(a>1){ph+='<button class="pag-btn" data-page="1" data-grid="'+gid+'" data-pag="'+pid+'" data-count="'+cid+'">1</button>';if(a>2)ph+='<span style="color:var(--mu);padding:6px">…</span>'}for(var i=a;i<=b;i++)ph+='<button class="pag-btn'+(i===page?' on':'')+'" data-page="'+i+'" data-grid="'+gid+'" data-pag="'+pid+'" data-count="'+cid+'">'+i+'</button>';if(b<pgs){if(b<pgs-1)ph+='<span style="color:var(--mu);padding:6px">…</span>';ph+='<button class="pag-btn" data-page="'+pgs+'" data-grid="'+gid+'" data-pag="'+pid+'" data-count="'+cid+'">'+pgs+'</button>'}if(page<pgs)ph+='<button class="pag-btn" data-page="'+(page+1)+'" data-grid="'+gid+'" data-pag="'+pid+'" data-count="'+cid+'">Sig →</button>'}document.getElementById(pid).innerHTML=ph;window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',function(e){var b=e.target.closest('.pag-btn[data-page]');if(b){var pg=parseInt(b.getAttribute('data-page')),gi=b.getAttribute('data-grid'),pi=b.getAttribute('data-pag'),ci=b.getAttribute('data-count');if(gi==='catGrid2'){curPage=pg;renderGrid(curList,pg,gi,pi,ci)}else{srPage=pg;renderGrid(srList,pg,gi,pi,ci)}}var ab=e.target.closest('.add-btn[data-sku]');if(ab){e.stopPropagation();quickAdd(ab.getAttribute('data-sku'));return}var card=e.target.closest('.pc[data-sku]');if(card)openDetail(card.getAttribute('data-sku'))});
+
+document.getElementById('skuBtn').onclick=doSkuSearch;document.getElementById('skuInput').onkeydown=function(e){if(e.key==='Enter')doSkuSearch()};
+function findProduct(v){v=v.trim();if(!v)return null;var u=v.toUpperCase();for(var i=0;i<catalog.length;i++){if(catalog[i][0]===v)return catalog[i]}for(var i=0;i<catalog.length;i++){if(catalog[i][1].toUpperCase()===u)return catalog[i]}return null}
+function doSkuSearch(){var v=document.getElementById('skuInput').value.trim(),r=document.getElementById('skuResult');if(!v)return;var p=findProduct(v);if(!p){var pa=catalog.filter(function(x){return x[0].indexOf(v)===0||x[1].toUpperCase().indexOf(v.toUpperCase())===0});if(pa.length===1)p=pa[0];else if(pa.length>1){r.innerHTML='<div class="sku-notfound">'+pa.length+' coincidencias</div>';return}}if(!p){r.innerHTML='<div class="sku-notfound">No encontrado: "'+v+'"</div>';return}r.innerHTML='<div class="sku-found"><div class="sku-found-name"><strong>'+p[0]+' · '+p[1]+' — '+p[5]+'</strong>'+p[2].substring(0,50)+'</div><div class="sku-found-price">$'+p[3].toLocaleString('es-MX',{minimumFractionDigits:2})+'</div></div>';addToCart(p[1],p[0],p[2],p[3],p[7],p[8],p[9],1);toast('✓ '+p[1]+' agregado');document.getElementById('skuInput').value='';setTimeout(function(){r.innerHTML=''},3000)}
+
+function openDetail(sku){var p=null;for(var i=0;i<catalog.length;i++){if(catalog[i][1]===sku){p=catalog[i];break}}if(!p)return;pdSku=sku;pdQty=1;document.getElementById('pdImgBox').innerHTML='<img id="pdImg" src="https://www.truper.com/media/import/imagenes/'+sku.replace(/\//g,'%2F')+'.jpg" alt="" style="mix-blend-mode:multiply" onerror="this.outerHTML=\'<div class=pd-noimg>🔧</div>\'">';document.getElementById('pdBrand').textContent=p[5];document.getElementById('pdName').textContent=p[2];document.getElementById('pdCodes').textContent='Cod: '+p[0]+' · Clave: '+p[1];document.getElementById('pdCat').textContent=p[4];document.getElementById('pdCat').onclick=function(){goCategory(p[4])};document.getElementById('bcDetailCat').textContent=p[4];document.getElementById('bcDetailCat').onclick=function(){goCategory(p[4])};document.getElementById('bcDetailName').textContent=p[1];var sd=Math.round((1-p[7]/p[3])*100),sm=Math.round((1-p[8]/p[3])*100);var promoDisc=getPromoForProduct(sku,p[0]);var promoPriceHtml='';if(promoDisc>0){var pp=Math.round(p[3]*(1-promoDisc/100)*100)/100;promoPriceHtml='<div style="margin-top:8px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px"><span style="font-size:11px;font-weight:700;color:var(--rd)">OFERTA −'+promoDisc+'%</span> <span style="font-family:\'Space Grotesk\',sans-serif;font-size:18px;font-weight:700;color:var(--rd);margin-left:6px">$'+pp.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div>'}document.getElementById('pdPriceBox').innerHTML='<div class="pd-price-main">$'+p[3].toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN</div><div class="pd-price-note">'+(p[6]>0?'Precio mayoreo · IVA '+p[6]+'% incluido':'Exento de IVA')+'</div>'+promoPriceHtml+'<div class="pd-price-levels"><div class="lv"><div><span class="lv-tag may">Mayoreo</span> <span class="lv-cond">Precio base</span></div><div class="lv-price">$'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+' <small style="color:var(--mu);font-size:10px">−'+sm+'%</small></div></div><div class="lv"><div><span class="lv-tag dist">Distribuidor</span> <span class="lv-cond">+$'+DIST_THRESHOLD.toLocaleString('es-MX')+'</span></div><div class="lv-price" style="color:var(--gr)">$'+p[7].toLocaleString('es-MX',{minimumFractionDigits:2})+' <small style="color:var(--mu);font-size:10px">−'+sd+'%</small></div></div></div>';var truperUrl='https://www.truper.com/catalogsearch/result/?q='+encodeURIComponent(p[1]);
+  var oldTL=document.querySelectorAll('.pd-truper-link');oldTL.forEach(function(el){el.remove()});document.getElementById('pdPriceBox').insertAdjacentHTML('afterend','<a href="'+truperUrl+'" target="_blank" class="pd-truper-link">ENLACE PARA FICHA TECNICA TRUPER</a>');
+  document.getElementById('pdDesc').innerHTML='<h4>Ficha tecnica</h4><div style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px"><span style="color:var(--mu)">Marca</span><span>'+p[5]+'</span><span style="color:var(--mu)">Categoria</span><span>'+p[4]+'</span><span style="color:var(--mu)">Codigo</span><span style="font-family:\'Space Grotesk\',monospace">'+p[0]+'</span><span style="color:var(--mu)">Clave</span><span style="font-family:\'Space Grotesk\',monospace">'+p[1]+'</span><span style="color:var(--mu)">IVA</span><span>'+(p[6]>0?p[6]+'%':'Exento')+'</span><span style="color:var(--mu)">Pzs/caja</span><span>'+p[9]+'</span></div>';document.getElementById('pdQtyNum').textContent=1;document.getElementById('pdAdd').textContent=cart[sku]?'Agregar mas':'Agregar al carrito';
+  // Historial + comparar btn + relacionados
+  addToHistory(sku);
+  var cb=document.getElementById('compAddBtn');
+  if(cb)cb.textContent=compareList.indexOf(sku)>-1?'✓ En comparador':'⚖️ Comparar';
+  // Relacionados
+  renderRelated(sku,p[4],p[5]);
+  showView('detailView')}
+document.getElementById('pdMinus').onclick=function(){if(pdQty>1){pdQty--;document.getElementById('pdQtyNum').textContent=pdQty}};
+document.getElementById('pdPlus').onclick=function(){pdQty++;document.getElementById('pdQtyNum').textContent=pdQty};
+document.getElementById('pdAdd').onclick=function(){var p=null;for(var i=0;i<catalog.length;i++){if(catalog[i][1]===pdSku){p=catalog[i];break}}if(!p)return;addToCart(p[1],p[0],p[2],p[3],p[7],p[8],p[9],pdQty);toast('✓ '+pdQty+'x '+p[1]);document.getElementById('pdAdd').textContent='Agregar mas'};
+
+function quickAdd(sku){var p=null;for(var i=0;i<catalog.length;i++){if(catalog[i][1]===sku){p=catalog[i];break}}if(!p)return;addToCart(p[1],p[0],p[2],p[3],p[7],p[8],p[9],1);toast('✓ '+sku)}
+function addToCart(sku,code,name,pub,dist,may,caja,qty){if(cart[sku])cart[sku].qty+=qty;else cart[sku]={sku:sku,code:code,name:name,pubPrice:pub,distPrice:dist,mayPrice:may,caja:caja,qty:qty};updateCartUI()}
+function changeQty(sku,d){if(!cart[sku])return;cart[sku].qty+=d;if(cart[sku].qty<=0)delete cart[sku];updateCartUI()}
+function removeItem(sku){delete cart[sku];updateCartUI()}
+function updateCartUI(){var info=getPricingInfo(),total=0,pubT=0,count=0;Object.values(cart).forEach(function(i){var pi=info.items[i.sku];total+=(pi?pi.price:i.pubPrice)*i.qty;pubT+=i.pubPrice*i.qty;count+=i.qty});document.getElementById('cartCount').textContent=count;document.getElementById('cartItemCount').textContent=count;document.getElementById('cartSubtotal').textContent=total.toLocaleString('es-MX',{minimumFractionDigits:2});document.getElementById('cartFtr').style.display=count>0?'block':'none';var ds=document.getElementById('distStatus');if(info.globalLevel==='dist'){ds.innerHTML='<div class="dist-badge"><strong>✦ Precio distribuidor aplicado</strong><p>Ahorras $'+(pubT-total).toLocaleString('es-MX',{minimumFractionDigits:2})+'</p></div>'}else if(count>0){var f=DIST_THRESHOLD-pubT,pct=Math.min(100,Math.round(pubT/DIST_THRESHOLD*100));ds.innerHTML='<div class="dist-progress"><p>Faltan <strong style="color:var(--or)">$'+Math.max(0,f).toLocaleString('es-MX',{minimumFractionDigits:2})+'</strong> para distribuidor</p><div class="dist-bar"><div class="dist-bar-fill" style="width:'+pct+'%"></div></div></div>'}else ds.innerHTML='';var keys=Object.keys(cart);if(!keys.length){document.getElementById('cartItems').innerHTML='<div class="cart-empty">Tu carrito esta vacio</div>';return}var h='';keys.forEach(function(sku){var it=cart[sku],pi=info.items[sku],pr=pi?pi.price:it.pubPrice,lv=pi?pi.level:'pub',ln={pub:'Publico',may:'Mayoreo',dist:'Distribuidor',promo:'Oferta'},was=(lv==='dist'||lv==='promo')?'<span class="ci-was">$'+(it.mayPrice*it.qty).toLocaleString('es-MX',{minimumFractionDigits:2})+'</span>':'';h+='<div class="ci"><div class="ci-info"><div class="ci-name">'+it.name.substring(0,42)+'</div><div class="ci-sku">'+it.sku+'</div><span class="ci-level '+lv+'">'+ln[lv]+'</span><div class="ci-qty"><button class="qty-btn" onclick="changeQty(\''+sku+'\',-1)">−</button><span class="qty-n">'+it.qty+'</span><button class="qty-btn" onclick="changeQty(\''+sku+'\',1)">+</button><button class="ci-del" onclick="removeItem(\''+sku+'\')">✕</button></div></div><div class="ci-price">'+was+'$'+(pr*it.qty).toLocaleString('es-MX',{minimumFractionDigits:2})+'</div></div>'});document.getElementById('cartItems').innerHTML=h}
+document.getElementById('cartOpenBtn').onclick=function(){document.getElementById('cartOverlay').classList.add('open');document.body.style.overflow='hidden';updateCartUI()};
+document.getElementById('cartCloseBtn').onclick=function(){document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow=''};
+document.getElementById('cartOverlay').onclick=function(e){if(e.target===this){this.classList.remove('open');document.body.style.overflow=''}};
+
+// AUTH (same logic, compact)
+document.getElementById('userBtn').onclick=function(){if(sesion)showProfile();else{showAuthTab('login');document.getElementById('authOverlay').classList.add('open');document.body.style.overflow='hidden'}};
+document.getElementById('authClose').onclick=closeAuth;document.getElementById('authOverlay').onclick=function(e){if(e.target===this)closeAuth()};
+function closeAuth(){document.getElementById('authOverlay').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('authTabs').onclick=function(e){var t=e.target.closest('.auth-tab');if(t)showAuthTab(t.getAttribute('data-tab'))};
+function showAuthTab(t){document.querySelectorAll('.auth-tab').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-tab')===t)});document.getElementById('authTabs').style.display='';if(t==='login')renderLogin();else renderRegister()}
+function renderLogin(){document.getElementById('authBody').innerHTML='<div class="fld"><label>Telefono</label><input id="lTel" type="tel" placeholder="462 000 0000"></div><div class="fld"><label>Contrasena</label><input id="lPass" type="password"></div><button class="btn bor" style="width:100%" onclick="doLogin()">Iniciar sesion</button><div id="lErr" style="color:var(--rd);font-size:12px;text-align:center;margin-top:10px"></div>'}
+function doLogin(){var t=document.getElementById('lTel').value.trim().replace(/\s/g,''),p=document.getElementById('lPass').value;if(!t||!p){document.getElementById('lErr').textContent='Completa los campos';return}var f=getClientes().find(function(c){return c.tel.replace(/\s/g,'')===t&&c.pass===p});if(!f){document.getElementById('lErr').textContent='Datos incorrectos';return}setSesion(f);closeAuth();toast('Hola '+f.nombre.split(' ')[0]);updateCartUI()}
+function renderRegister(){var regO=REGIMENES.map(function(r){return'<option value="'+r+'">'+r+'</option>'}).join(''),usoO=USOS_CFDI.map(function(u){return'<option value="'+u+'">'+u+'</option>'}).join('');document.getElementById('authBody').innerHTML='<div class="fg2"><div class="fld"><label>Nombre completo o negocio *</label><input id="rNom" placeholder="Juan Garcia o Mi Ferreteria"></div><div class="fld"><label>Telefono *</label><input id="rTel" type="tel"></div><div class="fld ff"><label>Correo</label><input id="rEmail" type="email"></div><div class="fld ff"><label>Direccion</label><input id="rDir"></div><div class="fld"><label>Municipio</label><select id="rMuni"><option value="">Selecciona</option>'+MUNIS.map(function(m){return'<option>'+m.n+'</option>'}).join('')+'</select></div><div class="fld"><label>Contrasena *</label><input id="rPass" type="password"></div></div><div class="fact-toggle" id="rFT" style="margin-top:12px"><div class="fact-check"></div><div><div class="fact-label">Voy a necesitar factura</div><div class="fact-sub">Opcional - agrega tus datos fiscales</div></div></div><div class="fact-fields" id="rFF"><div class="fg2"><div class="fld"><label>RFC</label><input id="rRfc" maxlength="13" style="text-transform:uppercase"></div><div class="fld"><label>Razon social</label><input id="rRazonS"></div><div class="fld ff"><label>Regimen fiscal</label><select id="rRegimen"><option value="">Selecciona</option>'+regO+'</select></div><div class="fld"><label>CP fiscal</label><input id="rCpFiscal" maxlength="5"></div><div class="fld"><label>Uso CFDI</label><select id="rUsoCfdi"><option value="">Selecciona</option>'+usoO+'</select></div></div></div><button class="btn bor" style="width:100%;margin-top:14px" onclick="doRegister()">Crear cuenta</button><div id="rErr" style="color:var(--rd);font-size:12px;text-align:center;margin-top:10px"></div>';document.getElementById('rFT').onclick=function(){this.classList.toggle('on');this.querySelector('.fact-check').textContent=this.classList.contains('on')?'\u2713':'';document.getElementById('rFF').classList.toggle('show')}}
+function doRegister(){var n=document.getElementById('rNom').value.trim(),t=document.getElementById('rTel').value.trim(),p=document.getElementById('rPass').value;if(!n||!t||!p||p.length<4){document.getElementById('rErr').textContent='Nombre, tel y contrasena (min 4) obligatorios';return}var cls=getClientes();if(cls.find(function(c){return c.tel.replace(/\s/g,'')===t.replace(/\s/g,'')})){document.getElementById('rErr').textContent='Ya existe cuenta con ese tel';return}var cl={id:'CL-'+Date.now(),nombre:n,tel:t,email:document.getElementById('rEmail').value.trim(),rfc:(document.getElementById('rRfc')?document.getElementById('rRfc').value.trim().toUpperCase():''),dir:document.getElementById('rDir').value.trim(),muni:document.getElementById('rMuni').value,pass:p,razonSocial:(document.getElementById('rRazonS')?document.getElementById('rRazonS').value.trim():''),regimenFiscal:(document.getElementById('rRegimen')?document.getElementById('rRegimen').value:''),cpFiscal:(document.getElementById('rCpFiscal')?document.getElementById('rCpFiscal').value.trim():''),usoCfdi:(document.getElementById('rUsoCfdi')?document.getElementById('rUsoCfdi').value:'')};cls.push(cl);saveClientes(cls);setSesion(cl);closeAuth();toast('Cuenta creada!');updateCartUI()}
+function showProfile(){document.getElementById('authTabs').style.display='none';var mt=getClientMonthlyTotal(sesion.id),isDist=mt>=DIST_THRESHOLD;document.getElementById('authBody').innerHTML='<div style="text-align:center;margin-bottom:16px"><div style="font-size:40px;margin-bottom:8px">👤</div><div style="font-family:\'Space Grotesk\';font-size:20px;font-weight:700">'+sesion.nombre+'</div><div style="font-size:12px;color:var(--mu)">'+sesion.tel+'</div>'+(sesion.rfc?'<div style="font-size:11px;color:var(--mu)">RFC: '+sesion.rfc+'</div>':'')+'</div><div style="background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:14px;margin-bottom:16px"><div style="font-size:10px;color:var(--mu);font-weight:700;letter-spacing:.5px">COMPRAS ESTE MES</div><div style="font-family:\'Space Grotesk\';font-size:22px;font-weight:700;color:'+(isDist?'var(--gr)':'var(--or)')+'">$'+mt.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'+(isDist?'<div style="font-size:12px;color:var(--gr);font-weight:700">✦ Distribuidor activo</div>':'')+'</div><button class="btn bor" style="width:100%;margin-bottom:8px;justify-content:center" onclick="editProfile()">Editar datos</button><button class="btn bout" style="width:100%;justify-content:center" onclick="logout();closeAuth()">Cerrar sesion</button>';document.getElementById('authOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function editProfile(){var regO=REGIMENES.map(function(r){return'<option value="'+r+'"'+(sesion.regimenFiscal===r?' selected':'')+'>'+r+'</option>'}).join(''),usoO=USOS_CFDI.map(function(u){return'<option value="'+u+'"'+(sesion.usoCfdi===u?' selected':'')+'>'+u+'</option>'}).join('');document.getElementById('authBody').innerHTML='<div class="fg2"><div class="fld"><label>Nombre o negocio</label><input id="eNom" value="'+sesion.nombre+'"></div><div class="fld"><label>Tel</label><input id="eTel" value="'+sesion.tel+'"></div><div class="fld ff"><label>Correo</label><input id="eEmail" value="'+(sesion.email||'')+'"></div><div class="fld ff"><label>Direccion</label><input id="eDir" value="'+(sesion.dir||'')+'"></div><div class="fld ff"><label>Municipio</label><select id="eMuni">'+MUNIS.map(function(m){return'<option'+(sesion.muni===m.n?' selected':'')+'>'+m.n+'</option>'}).join('')+'</select></div></div><div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--s3)"><div style="font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.5px;margin-bottom:10px">DATOS FISCALES (opcional)</div><div class="fg2"><div class="fld"><label>RFC</label><input id="eRfc" value="'+(sesion.rfc||'')+'" maxlength="13" style="text-transform:uppercase"></div><div class="fld"><label>Razon social</label><input id="eRazon" value="'+(sesion.razonSocial||'')+'"></div><div class="fld ff"><label>Regimen fiscal</label><select id="eRegimen"><option value="">Selecciona</option>'+regO+'</select></div><div class="fld"><label>CP fiscal</label><input id="eCp" value="'+(sesion.cpFiscal||'')+'" maxlength="5"></div><div class="fld"><label>Uso CFDI</label><select id="eUso"><option value="">Selecciona</option>'+usoO+'</select></div></div></div><div class="faction"><button class="btn bout" onclick="showProfile()">Cancelar</button><button class="btn bor" onclick="saveProfile()">Guardar</button></div>'}
+function saveProfile(){sesion.nombre=document.getElementById('eNom').value.trim();sesion.tel=document.getElementById('eTel').value.trim();sesion.email=document.getElementById('eEmail').value.trim();sesion.rfc=document.getElementById('eRfc').value.trim().toUpperCase();sesion.dir=document.getElementById('eDir').value.trim();sesion.muni=document.getElementById('eMuni').value;sesion.razonSocial=(document.getElementById('eRazon')?document.getElementById('eRazon').value.trim():'');sesion.regimenFiscal=(document.getElementById('eRegimen')?document.getElementById('eRegimen').value:'');sesion.cpFiscal=(document.getElementById('eCp')?document.getElementById('eCp').value.trim():'');sesion.usoCfdi=(document.getElementById('eUso')?document.getElementById('eUso').value:'');setSesion(sesion);var cls=getClientes(),i=cls.findIndex(function(c){return c.id===sesion.id});if(i>-1){cls[i]=sesion;saveClientes(cls)}toast('Actualizado');showProfile()}
+
+// CHECKOUT
+document.getElementById('checkoutBtn').onclick=startCO;document.getElementById('coClose').onclick=closeCO;document.getElementById('coOverlay').onclick=function(e){if(e.target===this)closeCO()};
+function startCO(){if(!Object.keys(cart).length)return;document.getElementById('cartOverlay').classList.remove('open');coStep=1;oData={};openStep(1);document.getElementById('coOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeCO(){document.getElementById('coOverlay').classList.remove('open');document.body.style.overflow=''}
+function setBar(s){for(var i=1;i<=4;i++)document.getElementById('si'+i).className='step'+(i<s?' done':i===s?' on':'')}
+function openStep(s){coStep=s;setBar(s);var t={1:'Resumen',2:'Datos y entrega',3:'Pago y factura',4:'Confirmar'};document.getElementById('coTitle').textContent=t[s];var b=document.getElementById('coBody');[stepSummary,stepData,stepPayment,stepConfirm][s-1](b)}
+
+function stepSummary(b){var items=Object.values(cart),info=getPricingInfo(),sub=0;var rows=items.map(function(i){var pi=info.items[i.sku],pr=pi?pi.price:i.pubPrice;sub+=pr*i.qty;var tag=pi?({dist:' <span style="color:var(--gr);font-size:9px">DIST</span>',may:' <span style="color:var(--yw);font-size:9px">MAY</span>',promo:' <span style="color:var(--rd);font-size:9px">OFERTA</span>'}[pi.level]||''):'';return'<div class="os-row"><span>'+i.sku+' ×'+i.qty+tag+'</span><strong>$'+(pr*i.qty).toLocaleString('es-MX',{minimumFractionDigits:2})+'</strong></div>'}).join('');b.innerHTML='<div class="os-box">'+rows+'<div class="os-total"><span>'+items.length+' art.</span><span>$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div></div>'+(info.globalLevel==='dist'?'<div class="ibox ib-green">✦ Precio distribuidor aplicado</div>':'')+'<div class="ibox ib-blue">El envio se calcula en el siguiente paso.</div><div class="faction"><button class="btn bout" onclick="closeCO()">Seguir comprando</button><button class="btn bor" onclick="openStep(2)">Continuar →</button></div>'}
+function stepData(b){var opts=MUNIS.map(function(m){return'<option value="'+m.n+'" data-c="'+m.c+'">'+m.n+(m.c===0?' — Gratis':m.c===-1?' — Cotizar':' — $'+m.c)+'</option>'}).join('');var sb=sesion?'<button class="saved-data-btn" onclick="useSaved()">Usar datos de '+sesion.nombre.split(' ')[0]+'</button>':'';b.innerHTML=sb+'<div style="margin-bottom:16px"><div style="font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--mu);margin-bottom:10px">ENTREGA</div><div class="del-opt'+(oData.entrega==='recoger'?' sel':'')+'" id="eo-r"><div class="del-icon">🏪</div><div class="del-info"><h4>Recoger en tienda</h4><p>'+STORE_ADDR+'</p><p style="color:var(--dark);margin-top:2px;font-size:11px">'+STORE_HOURS+'</p></div></div><div class="del-opt'+(oData.entrega==='domicilio'?' sel':'')+'" id="eo-d"><div class="del-icon">🚚</div><div class="del-info"><h4>Envio a domicilio</h4><p>Gratis en Irapuato</p></div></div></div><div class="fg2"><div class="fld"><label>Nombre completo o negocio *</label><input id="dN" value="'+(oData.nombre||'')+'"></div><div class="fld"><label>Telefono *</label><input id="dT" type="tel" value="'+(oData.tel||'')+'"></div><div class="fld ff"><label>Correo</label><input id="dE" type="email" value="'+(oData.email||'')+'"></div><div class="fld ff" id="mW" style="'+(oData.entrega==='recoger'?'display:none':'')+'"><label>Municipio *</label><select id="dM" onchange="calcDel()">'+opts+'</select></div><div class="fld ff" id="dW" style="'+(oData.entrega==='recoger'?'display:none':'')+'"><label>Direccion *</label><input id="dD" value="'+(oData.dir||'')+'"></div><div class="fld ff"><label>Notas</label><textarea id="dO">'+(oData.obs||'')+'</textarea></div></div><div class="del-box" id="delBox"></div><div class="faction"><button class="btn bout" onclick="openStep(1)">← Regresar</button><button class="btn bor" onclick="saveData()">Continuar →</button></div>';document.getElementById('eo-r').onclick=function(){selEnt('recoger')};document.getElementById('eo-d').onclick=function(){selEnt('domicilio')};if(!oData.entrega)selEnt('recoger');setTimeout(addMapToCheckout,100);if(oData.muni)try{document.getElementById('dM').value=oData.muni}catch(e){}calcDel()}
+function useSaved(){if(!sesion)return;document.getElementById('dN').value=sesion.nombre||'';document.getElementById('dT').value=sesion.tel||'';document.getElementById('dE').value=sesion.email||'';if(sesion.dir)document.getElementById('dD').value=sesion.dir;if(sesion.muni){selEnt('domicilio');try{document.getElementById('dM').value=sesion.muni;calcDel()}catch(e){}}toast('Datos cargados')}
+function selEnt(id){document.getElementById('eo-r').className='del-opt'+(id==='recoger'?' sel':'');document.getElementById('eo-d').className='del-opt'+(id==='domicilio'?' sel':'');oData.entrega=id;var s=id==='domicilio';var m=document.getElementById('mW');if(m)m.style.display=s?'':'none';var d=document.getElementById('dW');if(d)d.style.display=s?'':'none';calcDel();setTimeout(addMapToCheckout,100)}
+function calcDel(){var info=getPricingInfo(),sub=0;Object.values(cart).forEach(function(i){var pi=info.items[i.sku];sub+=(pi?pi.price:i.pubPrice)*i.qty});oData._sub=sub;var bx=document.getElementById('delBox');if(oData.entrega==='recoger'){oData._dc=0;if(bx)bx.innerHTML='<h4>Recoger en tienda</h4><div class="del-row"><span>Subtotal</span><span>$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div><div class="del-row"><span>Envio</span><span style="color:var(--gr)">$0</span></div><div class="del-total"><span>TOTAL</span><span>$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div>';return}var sel=document.getElementById('dM');if(!sel)return;var c=parseInt(sel.options[sel.selectedIndex].getAttribute('data-c'));oData._dc=c;if(bx)bx.innerHTML='<h4>Envio</h4><div class="del-row"><span>Subtotal</span><span>$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div><div class="del-row"><span>Envio</span><span>'+(c===0?'Gratis':c===-1?'Cotizar':'$'+c)+'</span></div><div class="del-total"><span>TOTAL</span><span>'+(c===-1?'Cotizar':'$'+(sub+(c>0?c:0)).toLocaleString('es-MX',{minimumFractionDigits:2}))+'</span></div>'}
+function saveData(){var n=document.getElementById('dN').value.trim(),t=document.getElementById('dT').value.trim();if(!n||!t){toast('Nombre y telefono obligatorios');return}if(oData.entrega==='domicilio'){var d=document.getElementById('dD').value.trim();if(!d){toast('Direccion obligatoria');return}oData.dir=d;oData.muni=document.getElementById('dM').value}else{oData.dir='Recoger en tienda';oData.muni='Recoger';oData._dc=0}oData.nombre=n;oData.tel=t;oData.email=document.getElementById('dE').value.trim();oData.obs=document.getElementById('dO').value.trim();openStep(3)}
+function stepPayment(b){var rOpts=REGIMENES.map(function(r){return'<option value="'+r+'">'+r+'</option>'}).join(''),uOpts=USOS_CFDI.map(function(u){return'<option value="'+u+'">'+u+'</option>'}).join('');b.innerHTML='<div class="pay-opt'+(oData.pay==='transfer'?' sel':'')+'" id="po-t"><div class="pay-icon">🏦</div><div class="pay-info"><h4>Transferencia / SPEI</h4><p>Paga desde tu app bancaria</p></div></div><div class="pay-opt'+(oData.pay==='whatsapp'?' sel':'')+'" id="po-w"><div class="pay-icon">📱</div><div class="pay-info"><h4>WhatsApp</h4><p>Coordinamos el pago</p></div></div><div id="payDet" style="margin-top:12px"></div><div style="margin-top:18px;border-top:1px solid var(--s3);padding-top:16px"><div class="fact-toggle'+(oData.facturar?' on':'')+'" id="fT"><div class="fact-check">'+(oData.facturar?'✓':'')+'</div><div><div class="fact-label">Requiero factura (CFDI)</div><div class="fact-sub">Datos fiscales para emitir CFDI</div></div></div><div class="fact-fields'+(oData.facturar?' show':'')+'" id="fF"><div class="fg2"><div class="fld"><label>RFC *</label><input id="fRfc" value="'+(oData.fRfc||'')+'" maxlength="13" style="text-transform:uppercase"></div><div class="fld"><label>Razon social *</label><input id="fRazon" value="'+(oData.fRazon||'')+'"></div><div class="fld ff"><label>Regimen fiscal *</label><select id="fReg"><option value="">Selecciona</option>'+rOpts+'</select></div><div class="fld"><label>CP fiscal *</label><input id="fCp" value="'+(oData.fCp||'')+'" maxlength="5"></div><div class="fld"><label>Uso CFDI *</label><select id="fUso"><option value="">Selecciona</option>'+uOpts+'</select></div><div class="fld ff"><label>Email factura *</label><input id="fEm" type="email" value="'+(oData.fEmail||oData.email||'')+'"></div></div></div></div><div class="faction"><button class="btn bout" onclick="openStep(2)">← Regresar</button><button class="btn bor" onclick="savePayment()">Continuar →</button></div>';document.getElementById('po-t').onclick=function(){selPay('transfer')};document.getElementById('po-w').onclick=function(){selPay('whatsapp')};document.getElementById('fT').onclick=function(){oData.facturar=!oData.facturar;this.classList.toggle('on');this.querySelector('.fact-check').textContent=oData.facturar?'✓':'';document.getElementById('fF').classList.toggle('show');if(oData.facturar&&sesion){if(sesion.rfc&&document.getElementById('fRfc'))document.getElementById('fRfc').value=sesion.rfc;if(sesion.razonSocial&&document.getElementById('fRazon'))document.getElementById('fRazon').value=sesion.razonSocial;if(sesion.regimenFiscal&&document.getElementById('fReg'))try{document.getElementById('fReg').value=sesion.regimenFiscal}catch(e){}if(sesion.cpFiscal&&document.getElementById('fCp'))document.getElementById('fCp').value=sesion.cpFiscal;if(sesion.usoCfdi&&document.getElementById('fUso'))try{document.getElementById('fUso').value=sesion.usoCfdi}catch(e){}if(sesion.email&&document.getElementById('fEm')&&!document.getElementById('fEm').value)document.getElementById('fEm').value=sesion.email}};if(oData.pay)showPayDet(oData.pay);if(oData.fRegimen)try{document.getElementById('fReg').value=oData.fRegimen}catch(e){}if(oData.fUso)try{document.getElementById('fUso').value=oData.fUso}catch(e){}}
+function selPay(id){document.getElementById('po-t').className='pay-opt'+(id==='transfer'?' sel':'');document.getElementById('po-w').className='pay-opt'+(id==='whatsapp'?' sel':'');oData.pay=id;showPayDet(id)}
+function showPayDet(id){var d=document.getElementById('payDet');if(!d)return;var ec='EC-'+String(ecCounter+1).padStart(6,'0'),tot=oData._sub+(oData._dc>0?oData._dc:0);if(id==='transfer'){var c={};try{c=JSON.parse(localStorage.getItem('gb_contacto')||'{}')}catch(e){}d.innerHTML='<div class="ibox ib-blue"><strong>Datos:</strong><br><br><div class="bank-row"><div class="bank-lbl">Banco</div><div class="bank-val">'+(c.cBanco||'(Config Admin)')+'</div></div><div class="bank-row"><div class="bank-lbl">CLABE</div><div class="bank-val">'+(c.cCLABE||'(Config Admin)')+'</div></div><div class="bank-row"><div class="bank-lbl">Titular</div><div class="bank-val">'+(c.cTitular||'El Gigante del Bajio')+'</div></div><div class="bank-row"><div class="bank-lbl">Monto</div><div class="bank-val" style="color:var(--or);font-weight:700;font-size:16px">$'+tot.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div></div><div class="bank-row"><div class="bank-lbl">Concepto</div><div class="bank-val" style="color:var(--yw);font-weight:700">'+ec+'</div></div></div><div class="ibox ib-warn">Envia comprobante al 462 111 1797</div>'}else{d.innerHTML='<div class="ibox ib-green">Asesor confirma en max 2hrs. '+STORE_HOURS+'</div>'}}
+function savePayment(){if(!oData.pay){toast('Selecciona metodo de pago');return}if(oData.facturar){var rfc=document.getElementById('fRfc').value.trim(),raz=document.getElementById('fRazon').value.trim(),reg=document.getElementById('fReg').value,cp=document.getElementById('fCp').value.trim(),uso=document.getElementById('fUso').value,fem=document.getElementById('fEm').value.trim();if(!rfc||!raz||!reg||!cp||!uso||!fem){toast('Completa datos fiscales');return}oData.fRfc=rfc.toUpperCase();oData.fRazon=raz;oData.fRegimen=reg;oData.fCp=cp;oData.fUso=uso;oData.fEmail=fem}openStep(4)}
+function stepConfirm(b){var items=Object.values(cart),info=getPricingInfo();ecCounter++;localStorage.setItem('gb_ec',ecCounter);var code='EC-'+String(ecCounter).padStart(6,'0'),sub=0;items.forEach(function(i){var pi=info.items[i.sku];sub+=(pi?pi.price:i.pubPrice)*i.qty});var tot=sub+(oData._dc>0?oData._dc:0);oData.code=code;oData.total=tot;oData._sub=sub;oData.items=items;oData.fecha=new Date().toLocaleString('es-MX');oData.pricingInfo=info;var pn={transfer:'Transferencia',whatsapp:'WhatsApp'};var rows=items.slice(0,8).map(function(i){var pi=info.items[i.sku],pr=pi?pi.price:i.pubPrice;return'<div style="font-size:11px;color:var(--tx);padding:3px 0;border-bottom:1px solid var(--s3)">'+i.code+' · '+i.sku+' ×'+i.qty+' = $'+(pr*i.qty).toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'}).join('')+(items.length>8?'<div style="font-size:11px;color:var(--mu)">…y '+(items.length-8)+' mas</div>':'');b.innerHTML='<div class="os-box"><div class="os-row"><span>Pedido</span><strong style="color:var(--or);font-family:\'Space Grotesk\',monospace">'+code+'</strong></div><div class="os-row"><span>Cliente</span><strong>'+oData.nombre+'</strong></div><div class="os-row"><span>Entrega</span><strong>'+(oData.entrega==='recoger'?'Recoger':'A domicilio — '+oData.muni)+'</strong></div><div class="os-row"><span>Pago</span><strong>'+(pn[oData.pay]||'')+'</strong></div>'+(oData.facturar?'<div class="os-row"><span>Factura</span><strong style="color:var(--bl)">'+oData.fRfc+'</strong></div>':'')+'<div class="os-total"><span>TOTAL</span><span>$'+tot.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div></div><div style="max-height:90px;overflow-y:auto;background:var(--s2);border:1px solid var(--brd);border-radius:10px;padding:10px;margin-bottom:14px">'+rows+'</div><div class="faction"><button class="btn bout" onclick="openStep(3)">← Regresar</button><button class="btn bwa" style="flex:1;justify-content:center" onclick="confirmOrder()">Confirmar y enviar →</button></div>'}
+function confirmOrder(){var o=oData,items=Object.values(cart),info=o.pricingInfo,dc=o._dc,pn={transfer:'Transferencia',whatsapp:'WhatsApp'};var msg='EL GIGANTE DEL BAJIO\n================================\nPedido: '+o.code+'\nFecha: '+o.fecha+(info.globalLevel==='dist'?'\nNivel: DISTRIBUIDOR':'')+'\n\nCLIENTE\n'+o.nombre+' | '+o.tel+(o.email?'\n'+o.email:'')+'\n\nENTREGA: '+(o.entrega==='recoger'?'Recoger en tienda':'A domicilio\n'+o.muni+'\n'+o.dir)+(o.obs?'\nNotas: '+o.obs:'');if(o.facturar)msg+='\n\nFACTURA CFDI\nRFC: '+o.fRfc+'\nRazon: '+o.fRazon+'\nRegimen: '+o.fRegimen+'\nCP: '+o.fCp+'\nUso: '+o.fUso+'\nEmail: '+o.fEmail;msg+='\n\nPRODUCTOS\n';items.forEach(function(i){var pi=info.items[i.sku],pr=pi?pi.price:i.pubPrice,lv=pi?pi.level:'pub';msg+='\nCod: '+i.code+' | Clave: '+i.sku+(lv!=='pub'?' ['+lv.toUpperCase()+']':'')+'\n'+i.name.substring(0,60)+'\nCant: '+i.qty+' x $'+pr.toLocaleString('es-MX',{minimumFractionDigits:2})+' = $'+(pr*i.qty).toLocaleString('es-MX',{minimumFractionDigits:2})+'\n'});msg+='\n================================\nSubtotal: $'+o._sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'\nEnvio: '+(dc===0?(o.entrega==='recoger'?'Recoger':'Gratis'):dc===-1?'Cotizar':'$'+dc)+'\nTOTAL: $'+o.total.toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN\nPago: '+(pn[o.pay]||o.pay)+(o.pay==='transfer'?'\nConcepto: '+o.code:'')+'\n================================';window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');try{var ords=JSON.parse(localStorage.getItem('gb_orders')||'[]');ords.unshift({code:o.code,nombre:o.nombre,tel:o.tel,muni:o.muni,total:o.total,pay:o.pay,fecha:o.fecha,items:items.length,entrega:o.entrega,level:info.globalLevel,clientId:sesion?sesion.id:null,factura:o.facturar?o.fRfc:null});if(ords.length>300)ords=ords.slice(0,300);localStorage.setItem('gb_orders',JSON.stringify(ords))}catch(e){}var fw={transfer:'Transfiere $'+o.total.toLocaleString('es-MX',{minimumFractionDigits:2})+' con concepto '+o.code+' y envia comprobante al 462 111 1797.',whatsapp:'Pedido enviado. Asesor confirma pronto.'};document.getElementById('coBody').innerHTML='<div class="success"><span class="success-ico">✓</span><div class="success-ttl">Pedido enviado</div><div class="order-badge">'+o.code+'</div><div class="success-sub">'+(fw[o.pay]||'')+(o.facturar?'<br><br>CFDI se emitira a '+o.fEmail:'')+'</div><button class="btn bwa" style="width:100%;justify-content:center" onclick="closeCO();clearCart()">Listo</button></div>';document.getElementById('coTitle').textContent='✓';for(var i=1;i<=4;i++)document.getElementById('si'+i).className='step done'}
+function clearCart(){cart={};updateCartUI()}
+var toastT;function toast(m){clearTimeout(toastT);document.getElementById('toastTxt').textContent=m;document.getElementById('toastEl').classList.add('show');toastT=setTimeout(function(){document.getElementById('toastEl').classList.remove('show')},2500)}
+document.onkeydown=function(e){if(e.key==='Escape'){['cartOverlay','coOverlay','authOverlay'].forEach(function(i){document.getElementById(i).classList.remove('open')});document.body.style.overflow=''}};
+
+function loadFooterSocial(){try{var con=JSON.parse(localStorage.getItem('gb_contacto')||'{}');var h='';if(con.cFB)h+='<a href="'+con.cFB+'" target="_blank">Facebook</a><br>';if(con.cIG)h+='<a href="'+con.cIG+'" target="_blank">Instagram</a><br>';if(con.cWeb)h+='<a href="'+con.cWeb+'" target="_blank">Sitio web</a><br>';if(con.cEmail)h+='\u2709\ufe0f '+con.cEmail+'<br>';if(!h)h='Configura en Panel Admin';var el=document.getElementById('ftSocial');if(el)el.innerHTML=h}catch(e){}}
+setTimeout(loadFooterSocial,200);
+
+
+// ── COTIZADOR ──
+var cotizItems=[];
+
+function cotizAddFromInput(){
+  var v=document.getElementById('cotizInput').value.trim();if(!v)return;
+  var p=findProduct(v);
+  if(!p){toast('Producto no encontrado: '+v);return}
+  var existing=cotizItems.find(function(x){return x.sku===p[1]});
+  if(existing){existing.qty++;} 
+  else{cotizItems.push({sku:p[1],code:p[0],name:p[2],price:p[8],brand:p[5],qty:1})}
+  document.getElementById('cotizInput').value='';
+  renderCotiz();toast('+ '+p[1]);
+}
+function cotizRemove(idx){cotizItems.splice(idx,1);renderCotiz()}
+function cotizQty(idx,d){cotizItems[idx].qty=Math.max(1,cotizItems[idx].qty+d);renderCotiz()}
+
+function renderCotiz(){
+  var h='',total=0;
+  cotizItems.forEach(function(it,i){
+    var sub=it.price*it.qty;total+=sub;
+    h+='<div class="cotiz-row">'
+      +'<div class="cr-sku" style="font-family:monospace;font-size:11px;min-width:80px">'+it.code+' | '+it.sku+'</div>'
+      +'<div style="display:flex;align-items:center;gap:4px"><button class="cr-del" onclick="cotizQty('+i+',-1)">−</button><span style="font-weight:700;font-size:12px;min-width:20px;text-align:center">'+it.qty+'</span><button class="cr-del" onclick="cotizQty('+i+',1)">+</button></div>'
+      +'<div class="cr-info">'+it.name.substring(0,40)+'</div>'
+      +'<div class="cr-price">$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'
+      +'<button class="cr-del" onclick="cotizRemove('+i+')">✕</button></div>';
+  });
+  document.getElementById('cotizItems').innerHTML=h||'<div style="color:var(--mu);text-align:center;padding:20px;font-size:13px">Agrega productos para cotizar</div>';
+  document.getElementById('cotizTotal').textContent='$'+total.toLocaleString('es-MX',{minimumFractionDigits:2});
+}
+
+function cotizDownloadPDF(){
+  if(!cotizItems.length){toast('Agrega productos primero');return}
+  var doc=new jspdf.jsPDF();
+  // Header
+  doc.setFontSize(18);doc.setFont('helvetica','bold');
+  doc.text('EL GIGANTE DEL BAJIO',20,20);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');
+  doc.text('Distribuidor Autorizado Truper | Irapuato, Gto.',20,27);
+  doc.text('Av. Juan Jose Torres Landa 371, Alvaro Obregon, 36530',20,32);
+  doc.text('WhatsApp: 462 111 1797 | Lun-Sab 10am-6pm',20,37);
+  // Line
+  doc.setDrawColor(232,89,12);doc.setLineWidth(0.5);doc.line(20,40,190,40);
+  // Cotizacion info
+  doc.setFontSize(14);doc.setFont('helvetica','bold');
+  doc.text('COTIZACION',20,50);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');
+  var fecha=new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+  doc.text('Fecha: '+fecha,20,56);
+  doc.text('Folio: COT-'+Date.now().toString().slice(-6),120,56);
+  if(sesion){doc.text('Cliente: '+sesion.nombre,20,62);doc.text('Tel: '+sesion.tel,120,62)}
+  // Table
+  var rows=cotizItems.map(function(it){
+    return[it.code,it.sku,it.name.substring(0,40),it.brand,it.qty,'$'+it.price.toLocaleString('es-MX',{minimumFractionDigits:2}),'$'+(it.price*it.qty).toLocaleString('es-MX',{minimumFractionDigits:2})];
+  });
+  var total=cotizItems.reduce(function(s,i){return s+i.price*i.qty},0);
+  doc.autoTable({
+    startY:sesion?68:62,
+    head:[['Codigo','Clave','Descripcion','Marca','Cant','P.Unit','Subtotal']],
+    body:rows,
+    foot:[['','','','','','TOTAL:','$'+total.toLocaleString('es-MX',{minimumFractionDigits:2})]],
+    styles:{fontSize:8,cellPadding:3},
+    headStyles:{fillColor:[232,89,12],textColor:255,fontStyle:'bold'},
+    footStyles:{fillColor:[245,245,240],textColor:[28,25,23],fontStyle:'bold'},
+    theme:'grid'
+  });
+  // Footer
+  var finalY=doc.lastAutoTable.finalY+15;
+  doc.setFontSize(8);doc.setTextColor(150);
+  doc.text('Esta cotizacion es informativa y no representa un compromiso de venta.',20,finalY);
+  doc.text('Precios sujetos a cambio sin previo aviso. Vigencia: 7 dias.',20,finalY+5);
+  doc.text('IVA incluido en los precios mostrados.',20,finalY+10);
+  doc.save('cotizacion_gigante_'+new Date().toISOString().slice(0,10)+'.pdf');
+  toast('PDF descargado');
+}
+
+// ── ANNOUNCEMENTS ──
+
+// ── MAPA INTERACTIVO ──
+
+
+
+function loadAnnouncements(){
+  try{
+    var raw=localStorage.getItem('gb_anuncios');
+    var el=document.getElementById('announceContent');
+    if(!el)return;
+    if(!raw){el.innerHTML='Sin anuncios por el momento';return}
+    var anuncios=JSON.parse(raw).filter(function(a){return a.activo});
+    if(!anuncios.length){el.innerHTML='Sin anuncios por el momento';return}
+    el.innerHTML=anuncios.map(function(a){
+      var colors={info:'#1e40af',warn:'#92400e',urgent:'#991b1b'};
+      var imgHtml=a.imagen?'<img src="'+a.imagen+'" style="width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:6px" onerror="this.style.display=\'none\'">':'';
+      return'<div style="padding:6px 0;color:'+(colors[a.tipo]||'var(--dark)')+'">'+imgHtml+'<strong style="font-size:13px">'+(a.titulo||'')+'</strong><div style="font-size:12px;margin-top:2px;color:var(--tx)">'+(a.mensaje||'')+'</div></div>';
+    }).join('');
+  }catch(e){}
+}
+setTimeout(loadAnnouncements,300);
+
+// ══════════════════════════════════════════
+// MODO OSCURO
+// ══════════════════════════════════════════
+(function(){
+  var saved=localStorage.getItem('gb_theme');
+  if(saved==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('dmBtn').textContent='☀️'}
+})();
+function toggleDarkMode(){
+  var isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(isDark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('gb_theme','light');document.getElementById('dmBtn').textContent='🌙'}
+  else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('gb_theme','dark');document.getElementById('dmBtn').textContent='☀️'}
+}
+
+// ══════════════════════════════════════════
+// HISTORIAL DE VISTOS
+// ══════════════════════════════════════════
+var HIST_KEY='gb_hist';
+function getHistory(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]')}catch(e){return[]}}
+function addToHistory(sku){
+  if(!sku)return;
+  var h=getHistory().filter(function(s){return s!==sku});
+  h.unshift(sku);
+  if(h.length>12)h=h.slice(0,12);
+  localStorage.setItem(HIST_KEY,JSON.stringify(h));
+}
+function clearHistory(){localStorage.removeItem(HIST_KEY);renderHistory()}
+function renderHistory(){
+  var h=getHistory();
+  var sec=document.getElementById('histSection');
+  var grid=document.getElementById('histGrid');
+  if(!h.length||!catalog.length){if(sec)sec.style.display='none';return}
+  var prods=h.map(function(sku){for(var i=0;i<catalog.length;i++){if(catalog[i][1]===sku)return catalog[i]}return null}).filter(Boolean);
+  if(!prods.length){if(sec)sec.style.display='none';return}
+  sec.style.display='';
+  grid.innerHTML=prods.map(function(p){
+    var url='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';
+    return'<div class="hist-card" onclick="openDetail(\''+p[1].replace(/'/g,"\\'")+'\')" >'+
+      '<div class="hist-img"><img src="'+url+'" loading="lazy" onerror="this.style.display=\'none\'"></div>'+
+      '<div class="hist-body"><div class="hist-name">'+p[2].substring(0,40)+'</div>'+
+      '<div class="hist-price">$'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+'</div></div>'+
+    '</div>';
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+// BUSCADOR POR IMAGEN CON IA (Claude API)
+// ══════════════════════════════════════════
+// ══════════════════════════════════════════
+// 1. AUTOCOMPLETADO EN BÚSQUEDA
+// ══════════════════════════════════════════
+var acTimer;
+document.getElementById('topSearch').addEventListener('input',function(){
+  clearTimeout(acTimer);
+  var q=this.value.trim();
+  var drop=document.getElementById('acDrop');
+  if(q.length<2){drop.classList.remove('open');return}
+  acTimer=setTimeout(function(){
+    var ql=q.toLowerCase();
+    var res=catalog.filter(function(p){
+      return p[0].indexOf(q)>-1||p[1].toLowerCase().indexOf(ql)>-1||p[2].toLowerCase().indexOf(ql)>-1||p[5].toLowerCase().indexOf(ql)>-1;
+    }).slice(0,7);
+    if(!res.length){drop.innerHTML='<div class="ac-none">Sin resultados para "'+q+'"</div>';drop.classList.add('open');return}
+    drop.innerHTML=res.map(function(p){
+      var url='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';
+      return'<div class="ac-item" data-sku="'+p[1].replace(/"/g,'&quot;')+'">'+
+        '<div class="ac-img"><img src="'+url+'" onerror="this.style.display=\'none\'" loading="lazy"></div>'+
+        '<div class="ac-info"><div class="ac-name">'+p[2].substring(0,52)+'</div><div class="ac-sub">'+p[0]+' · '+p[1]+' · '+p[5]+'</div></div>'+
+        '<div class="ac-price">$'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'+
+      '</div>';
+    }).join('');
+    drop.classList.add('open');
+  },200);
+});
+document.getElementById('acDrop').addEventListener('click',function(e){
+  var item=e.target.closest('.ac-item[data-sku]');
+  if(item){
+    var sku=item.getAttribute('data-sku');
+    document.getElementById('acDrop').classList.remove('open');
+    document.getElementById('topSearch').value='';
+    openDetail(sku);
+  }
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.tsearch'))document.getElementById('acDrop').classList.remove('open');
+});
+
+// ══════════════════════════════════════════
+// 2. COMPARTIR PRODUCTO
+// ══════════════════════════════════════════
+function shareProductWA(){
+  if(!pdSku)return;
+  var p=null;for(var i=0;i<catalog.length;i++){if(catalog[i][1]===pdSku){p=catalog[i];break}}if(!p)return;
+  var msg='🔧 *'+p[2]+'*\n'+'Clave: '+p[1]+' | Cod: '+p[0]+'\nMarca: '+p[5]+'\n\n'+'💰 Precio público: $'+p[3].toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN\n'+'📦 Mayoreo: $'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN\n\n'+'📍 El Gigante del Bajío — Irapuato, Gto.\n'+'📱 462 111 1797\n'+'🌐 Pregunta por disponibilidad';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function copyProductLink(){
+  if(!pdSku)return;
+  var p=null;for(var i=0;i<catalog.length;i++){if(catalog[i][1]===pdSku){p=catalog[i];break}}if(!p)return;
+  var txt=p[2]+'\nClave: '+p[1]+' | Cod: '+p[0]+'\nPrecio: $'+p[3].toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN\nEl Gigante del Bajío — 462 111 1797';
+  navigator.clipboard&&navigator.clipboard.writeText(txt).then(function(){toast('✓ Info copiada al portapapeles')}).catch(function(){toast('Clave: '+p[1])});
+}
+
+// ══════════════════════════════════════════
+// 3. PRODUCTOS RELACIONADOS
+// ══════════════════════════════════════════
+function renderRelated(sku,cat,brand){
+  var same=catalog.filter(function(p){return p[4]===cat&&p[1]!==sku}).sort(function(){return Math.random()-.5}).slice(0,6);
+  if(same.length<3){
+    var extra=catalog.filter(function(p){return p[5]===brand&&p[1]!==sku&&same.indexOf(p)<0}).slice(0,6-same.length);
+    same=same.concat(extra);
+  }
+  if(!same.length){document.getElementById('relatedGrid').innerHTML='';return}
+  var h='';
+  same.forEach(function(p){
+    var url='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';
+    var ic=cart[p[1]]?' added':'',at=cart[p[1]]?'✓ En carrito':'+ Agregar';
+    h+='<div class="pc" data-sku="'+p[1].replace(/"/g,'&quot;')+'">'+
+      '<div class="pc-img"><img src="'+url+'" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'"><div class="pc-noimg">🔧</div></div>'+
+      '<div class="pc-body"><div class="pc-brand">'+p[5]+'</div><div class="pc-name">'+p[2].substring(0,55)+'</div>'+
+      '<div class="pc-codes">'+p[0]+' · '+p[1]+'</div>'+
+      '<div class="pc-price">$'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+' <small>MXN</small></div>'+
+      '<button class="add-btn'+ic+'" data-sku="'+p[1].replace(/"/g,'&quot;')+'">'+at+'</button>'+
+      '</div></div>';
+  });
+  document.getElementById('relatedGrid').innerHTML=h;
+}
+
+// ══════════════════════════════════════════
+// 4. COMPARADOR DE PRODUCTOS
+// ══════════════════════════════════════════
+var compareList=[];
+function addToCompare(){
+  if(!pdSku)return;
+  if(compareList.indexOf(pdSku)>-1){toast('Ya está en el comparador');return}
+  if(compareList.length>=3){toast('Máximo 3 productos a comparar');return}
+  compareList.push(pdSku);
+  updateCompBar();
+  toast('✓ Agregado al comparador ('+compareList.length+'/3)');
+}
+function removeFromCompare(sku){compareList=compareList.filter(function(s){return s!==sku});updateCompBar()}
+function clearCompare(){compareList=[];updateCompBar()}
+function updateCompBar(){
+  var bar=document.getElementById('compBar');
+  if(!compareList.length){bar.classList.remove('show');return}
+  bar.classList.add('show');
+  for(var i=0;i<3;i++){
+    var slot=document.getElementById('compSlot'+i);
+    if(compareList[i]){
+      var p=null;for(var j=0;j<catalog.length;j++){if(catalog[j][1]===compareList[i]){p=catalog[j];break}}
+      if(p){
+        var url='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';
+        slot.className='comp-slot filled';
+        slot.innerHTML='<div class="comp-slot-img"><img src="'+url+'" onerror="this.style.display=\'none\'"></div>'+
+          '<span class="comp-slot-name">'+p[1]+'</span>'+
+          '<button class="comp-slot-del" onclick="removeFromCompare(\''+p[1]+'\')">✕</button>';
+      }
+    }else{
+      slot.className='comp-slot';
+      slot.innerHTML='<span style="font-size:11px;color:rgba(255,255,255,.3)">Slot '+(i+1)+' vacío</span>';
+    }
+  }
+  document.getElementById('compBtnCmp').disabled=compareList.length<2;
+}
+function openComparador(){
+  if(compareList.length<2){toast('Agrega al menos 2 productos para comparar');return}
+  var prods=compareList.map(function(sku){for(var i=0;i<catalog.length;i++){if(catalog[i][1]===sku)return catalog[i]}return null}).filter(Boolean);
+  var rows=[
+    {lbl:'Producto',fn:function(p){return'<strong style="font-size:12px">'+p[2].substring(0,60)+'</strong>'}},
+    {lbl:'Imagen',fn:function(p){var u='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';return'<img src="'+u+'" style="width:60px;height:60px;object-fit:contain;mix-blend-mode:multiply" onerror="this.style.display=\'none\'">'}},
+    {lbl:'Clave',fn:function(p){return'<span style="font-family:\'Space Grotesk\',monospace">'+p[1]+'</span>'}},
+    {lbl:'Código',fn:function(p){return'<span style="font-family:\'Space Grotesk\',monospace">'+p[0]+'</span>'}},
+    {lbl:'Marca',fn:function(p){return p[5]}},
+    {lbl:'Categoría',fn:function(p){return p[4]}},
+    {lbl:'Precio público',fn:function(p,all){var prices=all.map(function(x){return x[3]});var min=Math.min.apply(null,prices);return'<span class="'+(p[3]===min?'comp-win':'')+'">$'+p[3].toLocaleString('es-MX',{minimumFractionDigits:2})+'</span>'},compare:true},
+    {lbl:'Precio mayoreo',fn:function(p,all){var prices=all.map(function(x){return x[8]});var min=Math.min.apply(null,prices);return'<span class="'+(p[8]===min?'comp-win':'')+'">$'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+'</span>'},compare:true},
+    {lbl:'Precio distribuidor',fn:function(p,all){var prices=all.map(function(x){return x[7]});var min=Math.min.apply(null,prices);return'<span class="'+(p[7]===min?'comp-win':'')+'">$'+p[7].toLocaleString('es-MX',{minimumFractionDigits:2})+'</span>'},compare:true},
+    {lbl:'IVA',fn:function(p){return p[6]>0?p[6]+'%':'Exento'}},
+    {lbl:'Pzas/caja',fn:function(p){return p[9]+''}},
+    {lbl:'',fn:function(p){return'<button class="comp-add-btn" onclick="quickAdd(\''+p[1]+'\');toast(\'✓ '+p[1]+' agregado\')">+ Agregar al carrito</button>'}}
+  ];
+  var thead='<tr><th>Característica</th>'+prods.map(function(p){return'<th>'+p[1]+'</th>'}).join('')+'</tr>';
+  var tbody=rows.map(function(row){
+    return'<tr><td>'+row.lbl+'</td>'+prods.map(function(p){return'<td>'+row.fn(p,prods)+'</td>'}).join('')+'</tr>';
+  }).join('');
+  document.getElementById('compTable').innerHTML='<thead>'+thead+'</thead><tbody>'+tbody+'</tbody>';
+  document.getElementById('compOverlay').classList.add('open');
+}
+function closeComparador(){document.getElementById('compOverlay').classList.remove('open')}
+
+// ══════════════════════════════════════════
+// 5. LISTA DE OBRA
+// ══════════════════════════════════════════
+function openObra(){document.getElementById('obraOverlay').classList.add('open');document.getElementById('obraTxt').value='';document.getElementById('obraResult').classList.remove('show')}
+function closeObra(){document.getElementById('obraOverlay').classList.remove('open')}
+function procesarObra(){
+  var txt=document.getElementById('obraTxt').value.trim();
+  if(!txt){toast('Ingresa tu lista de materiales');return}
+  var lineas=txt.split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>1});
+  if(!lineas.length){toast('La lista está vacía');return}
+  var encontrados=[],noEncontrados=[];
+  lineas.forEach(function(linea){
+    // Extraer cantidad al inicio si la hay
+    var qty=1;
+    var match=linea.match(/^(\d+)\s+(.+)/);
+    var termino=linea;
+    if(match){qty=parseInt(match[1])||1;termino=match[2]}
+    termino=termino.replace(/[xX×]\s*\d+$/,'').trim();
+    var tl=termino.toLowerCase();
+    // Buscar por clave exacta primero
+    var p=findProduct(termino.toUpperCase());
+    // Si no, buscar por palabras clave en el nombre
+    if(!p){
+      var palabras=tl.split(/\s+/).filter(function(w){return w.length>2});
+      var mejor=null,mejorScore=0;
+      catalog.forEach(function(prod){
+        var nl=prod[2].toLowerCase();
+        var score=0;
+        palabras.forEach(function(w){if(nl.indexOf(w)>-1)score++});
+        if(score>mejorScore||(score===mejorScore&&score>0&&prod[2].length<(mejor?mejor[2].length:9999))){mejorScore=score;mejor=prod}
+      });
+      if(mejorScore>=Math.min(2,palabras.length))p=mejor;
+    }
+    if(p){encontrados.push({p:p,qty:qty,linea:linea})}
+    else{noEncontrados.push(linea)}
+  });
+  var h='';
+  if(encontrados.length){
+    var total=0;
+    h+='<div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gr);margin-bottom:8px">✓ Encontrados ('+encontrados.length+')</div>';
+    encontrados.forEach(function(obj){
+      var p=obj.p,url='https://www.truper.com/media/import/imagenes/'+p[1].replace(/\//g,'%2F')+'.jpg';
+      var sub=p[8]*obj.qty;total+=sub;
+      h+='<div class="obra-row obra-ok">'+
+        '<div class="obra-row-img"><img src="'+url+'" onerror="this.style.display=\'none\'"></div>'+
+        '<div class="obra-row-info">'+
+          '<div class="obra-row-name">'+p[2].substring(0,50)+'</div>'+
+          '<div class="obra-row-sku">'+p[1]+' · '+p[5]+'</div>'+
+          '<div class="obra-row-qty">Cantidad: '+obj.qty+' pza(s)</div>'+
+        '</div>'+
+        '<div class="obra-row-price">$'+sub.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'+
+      '</div>';
+    });
+    h+='<div style="display:flex;justify-content:space-between;font-family:\'Space Grotesk\',sans-serif;font-size:16px;font-weight:700;padding:10px 0;border-top:1px solid var(--s3);margin-top:4px"><span>Total estimado</span><span style="color:var(--or)">$'+total.toLocaleString('es-MX',{minimumFractionDigits:2})+'</span></div>';
+  }
+  if(noEncontrados.length){
+    h+='<div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--rd);margin:12px 0 8px">✗ No encontrados ('+noEncontrados.length+')</div>';
+    noEncontrados.forEach(function(l){h+='<div class="obra-row obra-miss"><div class="obra-miss-label">'+l+'</div></div>'});
+    h+='<div style="font-size:11px;color:var(--mu);margin-top:6px">Para los no encontrados, prueba buscarlos por clave o codigo en la tienda.</div>';
+  }
+  if(encontrados.length){
+    h+='<button class="obra-add-all" onclick="addObraToCart()">🛒 Agregar '+encontrados.length+' productos al carrito</button>';
+    window._obraItems=encontrados;
+  }
+  document.getElementById('obraResult').innerHTML=h;
+  document.getElementById('obraResult').classList.add('show');
+}
+function addObraToCart(){
+  if(!window._obraItems||!window._obraItems.length)return;
+  window._obraItems.forEach(function(obj){
+    var p=obj.p;addToCart(p[1],p[0],p[2],p[3],p[7],p[8],p[9],obj.qty);
+  });
+  toast('✓ '+window._obraItems.length+' productos agregados al carrito');
+  closeObra();
+  document.getElementById('cartOpenBtn').click();
+}
+
+// ─── MÁS VENDIDOS ───
+function renderMasVendidos(){
+  try{
+    var orders=JSON.parse(localStorage.getItem('gb_orders')||'[]');
+    if(!orders.length)return;
+    var freq={};
+    orders.forEach(function(o){
+      if(Array.isArray(o.items)){
+        o.items.forEach(function(it){freq[it.sku]=(freq[it.sku]||0)+it.qty});
+      }
+    });
+    var sorted=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,12);
+    if(!sorted.length)return;
+    var found=[];
+    sorted.forEach(function(sku){
+      for(var i=0;i<catalog.length;i++){if(catalog[i][1]===sku){found.push({p:catalog[i],ventas:freq[sku]});break}}
+    });
+    if(!found.length)return;
+    var h='';
+    found.forEach(function(obj,idx){
+      var p=obj.p,sku=p[1];
+      var url='https://www.truper.com/media/import/imagenes/'+sku.replace(/\//g,'%2F')+'.jpg';
+      var ic=cart[sku]?' added':'',at=cart[sku]?'✓ En carrito':'+ Agregar';
+      h+='<div class="pc" data-sku="'+sku.replace(/"/g,'&quot;')+'" style="position:relative">'+
+        '<div class="mv-pos">#'+(idx+1)+' Vendido</div>'+
+        '<div class="pc-img"><img src="'+url+'" loading="lazy" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'"><div class="pc-noimg">🔧</div></div>'+
+        '<div class="pc-body"><div class="pc-brand">'+p[5]+'</div><div class="pc-name">'+p[2].substring(0,55)+'</div>'+
+        '<div class="pc-codes">'+p[0]+' · '+sku+'</div>'+
+        '<div class="pc-price">$'+p[8].toLocaleString('es-MX',{minimumFractionDigits:2})+' <small>MXN</small></div>'+
+        '<button class="add-btn'+ic+'" data-sku="'+sku.replace(/"/g,'&quot;')+'">'+at+'</button></div></div>';
+    });
+    document.getElementById('mvGrid').innerHTML=h;
+    document.getElementById('mvSection').style.display='';
+  }catch(e){}
+}
+
+// ─── KITS DE PROYECTO ───
+var KITS=[
+  {id:'albanil',icon:'🏗️',name:'Kit Albañil',desc:'Herramientas esenciales para obra y construccion',skus:[
+    {sku:'CT-9B',   qty:1,note:'Cuchara albañil 9"'},
+    {sku:'LLM-2',   qty:1,note:'Llana 11" canto recto'},
+    {sku:'LLM-2D',  qty:1,note:'Llana 11" dentado'},
+    {sku:'MH-16',   qty:1,note:'Mazo de hule 16 oz'},
+    {sku:'NT-9',    qty:1,note:'Nivel torpedo 9"'},
+    {sku:'FA-5M',   qty:1,note:'Flexómetro 5m'},
+    {sku:'GU-441',  qty:2,note:'Guantes (par)'}
+  ]},
+  {id:'plomero',icon:'🔧',name:'Kit Plomero',desc:'Lo indispensable para instalaciones hidraulicas',skus:[
+    {sku:'LLAP-12',     qty:1,note:'Llave para plomero 12"'},
+    {sku:'PET-4',       qty:1,note:'Llave ajustable (perico) 4"'},
+    {sku:'T201-6X',     qty:1,note:'Pinza electricista 6"'},
+    {sku:'CTF-1/2X13',  qty:3,note:'Cinta teflón 1/2" (3 rollos)'},
+    {sku:'CPVC-591',    qty:6,note:'Codos CPVC 1/2" (6 pzas)'},
+    {sku:'FA-5M',       qty:1,note:'Flexómetro 5m'},
+    {sku:'GU-615',      qty:1,note:'Guantes mecánico'}
+  ]},
+  {id:'electricista',icon:'⚡',name:'Kit Electricista',desc:'Herramientas para instalaciones electricas seguras',skus:[
+    {sku:'T201-6X',   qty:1,note:'Pinza electricista 6"'},
+    {sku:'T202-7X',   qty:1,note:'Pinza corte diagonal 7"'},
+    {sku:'T203-7X',   qty:1,note:'Pinza punta y corte 7"'},
+    {sku:'DTROM-12B', qty:1,note:'Desarmador trompo 6 puntas'},
+    {sku:'M-33NB',    qty:3,note:'Cinta de aislar (3 rollos)'},
+    {sku:'PROCO-20',  qty:1,note:'Probador de circuitos'},
+    {sku:'MUT-830',   qty:1,note:'Multímetro digital'}
+  ]},
+  {id:'carpintero',icon:'🪚',name:'Kit Carpintero',desc:'Herramientas basicas para trabajo en madera',skus:[
+    {sku:'STX-22',    qty:1,note:'Serrucho 22"'},
+    {sku:'MAC-18',    qty:1,note:'Martillo 18mm uña curva'},
+    {sku:'FA-5M',     qty:1,note:'Flexómetro 5m'},
+    {sku:'NT-9',      qty:1,note:'Nivel torpedo 9"'},
+    {sku:'PRE-3',     qty:2,note:'Prensas de resorte 3" (2 pzas)'},
+    {sku:'JBMA-6',    qty:1,note:'Juego 6 brocas para madera'},
+    {sku:'ETA-8X',    qty:1,note:'Espátula 8" acero inox'}
+  ]},
+  {id:'jardinero',icon:'🌿',name:'Kit Jardinero',desc:'Todo para mantenimiento de areas verdes',skus:[
+    {sku:'R-16M',        qty:1,note:'Rastrillo 16 dientes 60"'},
+    {sku:'PR-PE',        qty:1,note:'Pala recta Perú'},
+    {sku:'MAN-10X1/2RS', qty:1,note:'Manguera jardín 10m'},
+    {sku:'FUT-3',        qty:1,note:'Fumigador jardinero 3L'},
+    {sku:'GU-441',       qty:1,note:'Guantes poliéster'},
+    {sku:'FA-3M',        qty:1,note:'Flexómetro 3m'}
+  ]},
+  {id:'seguridad',icon:'🦺',name:'Kit Seguridad Personal',desc:'Equipo de proteccion personal para obra',skus:[
+    {sku:'CAS-B',     qty:1,note:'Casco seguridad blanco'},
+    {sku:'GU-615',    qty:1,note:'Guantes mecánico palma reforzada'},
+    {sku:'LEN-LS5',   qty:1,note:'Lentes de seguridad'},
+    {sku:'CHS-600N',  qty:1,note:'Chaleco alta visibilidad naranja'},
+    {sku:'KIT-RES-MU',qty:1,note:'Respirador con cartuchos multigas'}
+  ]}
+];
+var curKitId=null;
+
+function openKits(){
+  document.getElementById('kitsOverlay').classList.add('open');
+  showKitsGrid();
+  renderKitsGrid();
+}
+function closeKits(){document.getElementById('kitsOverlay').classList.remove('open')}
+function showKitsGrid(){
+  document.getElementById('kitsGridWrap').style.display='';
+  document.getElementById('kitDetail').classList.remove('show');
+  curKitId=null;
+}
+function renderKitsGrid(){
+  var h='';
+  KITS.forEach(function(kit){
+    var found=0;
+    kit.skus.forEach(function(s){if(findProduct(s.sku))found++});
+    h+='<div class="kit-card" onclick="openKitDetail(\''+kit.id+'\')">'+
+      '<div class="kc-icon">'+kit.icon+'</div>'+
+      '<div class="kc-name">'+kit.name+'</div>'+
+      '<div class="kc-count">'+found+' productos · '+kit.skus.length+' artículos</div>'+
+      '</div>';
+  });
+  document.getElementById('kitsGrid').innerHTML=h;
+}
+function openKitDetail(id){
+  var kit=null;
+  for(var i=0;i<KITS.length;i++){if(KITS[i].id===id){kit=KITS[i];break}}
+  if(!kit)return;
+  curKitId=id;
+  document.getElementById('kitDetailName').textContent=kit.icon+' '+kit.name;
+  document.getElementById('kitsGridWrap').style.display='none';
+  document.getElementById('kitDetail').classList.add('show');
+  var h='',total=0,found=0;
+  kit.skus.forEach(function(s){
+    var p=findProduct(s.sku);
+    var url='https://www.truper.com/media/import/imagenes/'+s.sku.replace(/\//g,'%2F')+'.jpg';
+    if(p){
+      var price=p[8]*s.qty;
+      total+=price;found++;
+      h+='<div class="kit-item">'+
+        '<div class="ki-img"><img src="'+url+'" onerror="this.style.display=\'none\'" loading="lazy"></div>'+
+        '<div class="ki-info">'+
+          '<div class="ki-name">'+p[2].substring(0,50)+'</div>'+
+          '<div class="ki-sku">'+p[1]+'</div>'+
+          '<div class="ki-qty">Cantidad: '+s.qty+' pza(s)</div>'+
+        '</div>'+
+        '<div class="ki-price">$'+price.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>'+
+      '</div>';
+    }else{
+      h+='<div class="kit-item" style="opacity:.5">'+
+        '<div class="ki-img" style="font-size:20px;color:var(--mu)">🔧</div>'+
+        '<div class="ki-info">'+
+          '<div class="ki-name" style="color:var(--mu)">'+s.sku+'</div>'+
+          '<div class="ki-sku" style="color:var(--rd)">No disponible en catalogo actual</div>'+
+        '</div>'+
+      '</div>';
+    }
+  });
+  document.getElementById('kitItemsList').innerHTML=h;
+  document.getElementById('kitTotalVal').textContent='$'+total.toLocaleString('es-MX',{minimumFractionDigits:2});
+  document.getElementById('kitDetail').querySelector('.kit-add-all').textContent=
+    '🛒 Agregar '+found+' productos al carrito';
+}
+function addKitToCart(){
+  var kit=null;
+  for(var i=0;i<KITS.length;i++){if(KITS[i].id===curKitId){kit=KITS[i];break}}
+  if(!kit)return;
+  var added=0;
+  kit.skus.forEach(function(s){
+    var p=findProduct(s.sku);
+    if(p){addToCart(p[1],p[0],p[2],p[3],p[7],p[8],p[9],s.qty);added++}
+  });
+  toast('✓ '+added+' productos del kit agregados al carrito');
+  closeKits();
+  document.getElementById('cartOpenBtn').click();
+}
+
+// ─── CALCULADORAS DE PROYECTO ───
+function openCalc(){document.getElementById('calcOverlay').classList.add('open')}
+function closeCalc(){document.getElementById('calcOverlay').classList.remove('open')}
+function switchCalc(id,tab){
+  document.querySelectorAll('.calc-tab').forEach(function(t){t.classList.remove('on')});
+  document.querySelectorAll('.calc-panel').forEach(function(p){p.classList.remove('on')});
+  tab.classList.add('on');
+  document.getElementById('cp-'+id).classList.add('on');
+}
+function showCalcResult(id,num,lbl,note){
+  var r=document.getElementById('r-'+id);
+  document.getElementById('rn-'+id).textContent=num;
+  document.getElementById('rl-'+id).textContent=lbl;
+  document.getElementById('rno-'+id).textContent=note;
+  r.classList.add('show');
+}
+
+// ── CATALOGO DE LUMINARIOS REALES ──
+var LED_CATALOG={
+  'bulbo-5w': {sku:'LED-40GFB', watts:5, lumens:450, precio:11.5, nombre:'Foco LED 5W (40W) G45', tipo:'bulbo', uso:'techo-casa'},
+  'bulbo-8w': {sku:'LED-60CBX4', watts:8, lumens:790, precio:55/4, nombre:'Foco LED 8W (60W) A19 cálido', tipo:'bulbo', uso:'techo-casa'},
+  'bulbo-14w':{sku:'LED-100CB', watts:14, lumens:1150, precio:19, nombre:'Foco LED 14W (75W) A19 cálido', tipo:'bulbo', uso:'techo-casa'},
+  'bulbo-16w':{sku:'LED-125CB', watts:16, lumens:1550, precio:26, nombre:'Foco LED 16W (100W) A22 cálido', tipo:'bulbo', uso:'techo-local'},
+  'bulbo-18w':{sku:'LED-150FB', watts:18, lumens:1800, precio:36, nombre:'Foco LED 18W (125W) A25 fría', tipo:'bulbo', uso:'techo-local'},
+  'alta-20w': {sku:'LED-170B', watts:20, lumens:2800, precio:42, nombre:'Foco LED alta potencia 20W', tipo:'alta-potencia', uso:'techo-bodega'},
+  'alta-25w': {sku:'LED-250B', watts:25, lumens:3500, precio:65, nombre:'Foco LED alta potencia 25W', tipo:'alta-potencia', uso:'techo-bodega'},
+  'alta-35w': {sku:'LED-350B', watts:35, lumens:5000, precio:89, nombre:'Foco LED alta potencia 35W', tipo:'alta-potencia', uso:'techo-bodega'},
+  'alta-40w': {sku:'LED-450B', watts:40, lumens:6000, precio:119, nombre:'Foco LED alta potencia 40W', tipo:'alta-potencia', uso:'pared-alta'},
+  'ref-10w':  {sku:'REF-400L', watts:10, lumens:800, precio:85, nombre:'Reflector LED exterior 10W', tipo:'reflector', uso:'pared-exterior'},
+  'ref-20w':  {sku:'REF-401L', watts:20, lumens:1800, precio:119, nombre:'Reflector LED exterior 20W', tipo:'reflector', uso:'pared-exterior'},
+  'ref-30w':  {sku:'REF-402L', watts:30, lumens:2800, precio:167, nombre:'Reflector LED exterior 30W', tipo:'reflector', uso:'pared-exterior'},
+  'ref-50w':  {sku:'REF-403L', watts:50, lumens:4500, precio:239, nombre:'Reflector LED exterior 50W', tipo:'reflector', uso:'pared-exterior'},
+  'emp-5w':   {sku:'EMP-100LB', watts:5, lumens:400, precio:49, nombre:'Luminario empotrable LED 5W', tipo:'empotrable', uso:'techo-local'},
+  'emp-7w':   {sku:'EMP-101LB', watts:7, lumens:560, precio:59, nombre:'Luminario empotrable LED 7W', tipo:'empotrable', uso:'techo-local'},
+  'emp-12w':  {sku:'EMP-102LB', watts:12, lumens:1000, precio:102, nombre:'Luminario empotrable LED 12W', tipo:'empotrable', uso:'techo-local'},
+  'tubo-9w':  {sku:'LED-T809V', watts:9, lumens:900, precio:42, nombre:'Tubo LED T8 9W 60cm', tipo:'tubo', uso:'techo-local'},
+  'tubo-18w': {sku:'LED-T818V', watts:18, lumens:1800, precio:59, nombre:'Tubo LED T8 18W 120cm', tipo:'tubo', uso:'techo-bodega'}
+};
+
+// ── CONFIGURACIÓN POR TIPO DE INSTALACIÓN ──
+var LED_CONFIG={
+  'techo-casa':    {lux:150, eficiencia:0.65, label:'Casa / cuarto',      recomendados:['bulbo-8w','bulbo-14w','bulbo-16w'],    nota:'Para habitaciones el espacio entre focos debe ser aprox. la mitad de la altura al techo.'},
+  'techo-local':   {lux:300, eficiencia:0.6,  label:'Local / negocio',    recomendados:['emp-12w','bulbo-18w','tubo-18w'],       nota:'Para locales comerciales se recomienda luz blanca fría 6500K para mayor visibilidad de productos.'},
+  'techo-bodega':  {lux:150, eficiencia:0.55, label:'Bodega / taller',    recomendados:['alta-20w','alta-25w','tubo-18w'],       nota:'Para bodegas usa focos de alta potencia. Si el techo tiene mas de 4m considera los de 35-40W.'},
+  'pared-exterior':{lux:100, eficiencia:0.7,  label:'Fachada / jardin',   recomendados:['ref-10w','ref-20w','ref-30w','ref-50w'],nota:'Los reflectores de pared iluminan en angulo. Para fachada completa considera uno cada 4-6 metros.'},
+  'pared-alta':    {lux:200, eficiencia:0.5,  label:'Nave / almacen alto',recomendados:['alta-35w','alta-40w','ref-50w'],        nota:'En muros altos los focos deben apuntar hacia abajo 30-45°. Considera difusores para evitar deslumbramiento.'}
+};
+
+function calcLED(){
+  var tipo=document.getElementById('l-tipo').value;
+  var ancho=parseFloat(document.getElementById('l-ancho').value)||0;
+  var largo=parseFloat(document.getElementById('l-largo').value)||0;
+  var cfg=LED_CONFIG[tipo];
+  if(!ancho||!largo){toast('Ingresa el ancho y largo del area');return}
+  var area=ancho*largo;
+  var lumensNecesarios=area*cfg.lux/cfg.eficiencia;
+  var resultEl=document.getElementById('r-led');
+  var content=document.getElementById('led-result-content');
+  resultEl.classList.add('show');
+
+  var html='<div style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);margin-bottom:12px">'+cfg.label+' — '+area.toFixed(1)+' m² — '+cfg.lux+' lux requeridos</div>';
+
+  // Calcular para cada modelo recomendado
+  cfg.recomendados.forEach(function(key){
+    var lum=LED_CATALOG[key];
+    if(!lum) return;
+    var cantidad=Math.ceil(lumensNecesarios/lum.lumens);
+    var totalPrecio=cantidad*lum.precio;
+    var consumoW=cantidad*lum.watts;
+    var imgUrl='https://www.truper.com/media/import/imagenes/'+lum.sku+'.jpg';
+
+    html+='<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--s2);border:1.5px solid var(--brd);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s" '+
+      'onmouseover="this.style.borderColor=\'var(--or)\'" onmouseout="this.style.borderColor=\'var(--brd)\'"'+
+      ' onclick="closeCalc();openDetail(\''+lum.sku+'\')">' +
+      '<img src="'+imgUrl+'" style="width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px;mix-blend-mode:multiply;flex-shrink:0" onerror="this.style.display=\'none\'">' +
+      '<div style="flex:1;min-width:0">' +
+        '<div style="font-size:12px;font-weight:700;color:var(--dark)">'+cantidad+' pza(s) — '+lum.nombre+'</div>' +
+        '<div style="font-size:10px;color:var(--mu);font-family:\'Space Grotesk\',monospace;margin-top:2px">'+lum.sku+' · '+lum.watts+'W · '+lum.lumens+' lm · '+consumoW+'W total</div>' +
+      '</div>' +
+      '<div style="text-align:right;flex-shrink:0">' +
+        '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:15px;font-weight:700;color:var(--or)">$'+totalPrecio.toLocaleString('es-MX',{minimumFractionDigits:2})+'</div>' +
+        '<div style="font-size:10px;color:var(--mu)">$'+lum.precio.toFixed(2)+' c/u</div>' +
+        '<div style="font-size:10px;color:var(--bl);margin-top:2px;font-weight:600">Ver producto →</div>' +
+      '</div>' +
+    '</div>';
+  });
+
+  html+='<div style="font-size:11px;color:var(--mu);margin-top:10px;line-height:1.6;padding:10px;background:var(--or3);border-radius:8px;border:1px solid #fed7aa">'+
+    '⚡ Consumo estimado con la opcion mas eficiente: '+
+    Math.min.apply(null, cfg.recomendados.map(function(k){return LED_CATALOG[k]?Math.ceil(lumensNecesarios/LED_CATALOG[k].lumens)*LED_CATALOG[k].watts:9999}))+
+    'W<br>💡 '+cfg.nota+
+  '</div>';
+
+  content.innerHTML=html;
+}
+function calcCable(){
+  var long=parseFloat(document.getElementById('c-long').value)||0;
+  var uso=document.getElementById('c-uso').value;
+  if(!long){toast('Ingresa la longitud');return}
+  var info={
+    'iluminacion':{cal:'Cal. 14 AWG',amp:'15A',nota:'Para iluminacion general y contactos de baja carga'},
+    'contacto':   {cal:'Cal. 12 AWG',amp:'20A',nota:'Para contactos y equipos menores a 2000W'},
+    'cocina':     {cal:'Cal. 10 AWG',amp:'30A',nota:'Para estufa, horno, microondas y refrigerador'},
+    'ac':         {cal:'Cal. 8 AWG', amp:'40A',nota:'Para aires acondicionados y equipos industriales'}
+  };
+  var d=info[uso];
+  var total=Math.ceil(long*1.15);
+  showCalcResult('cable',total+' metros',
+    d.cal+' ('+d.amp+') — ida y vuelta incluidos',
+    d.nota+'\nSe agregó 15% de desperdicio por empalmes y recorridos.\nTotal con desperdicio: '+total+' metros de cable.');
+}
+function calcPiso(){
+  var ancho=parseFloat(document.getElementById('pi-ancho').value)||0;
+  var largo=parseFloat(document.getElementById('pi-largo').value)||0;
+  var pieza=parseFloat(document.getElementById('pi-pieza').value)||0.16;
+  if(!ancho||!largo){toast('Ingresa ancho y largo');return}
+  var area=ancho*largo;
+  var piezas=Math.ceil((area/pieza)*1.1);
+  var cajas=Math.ceil(piezas/(1/pieza));
+  showCalcResult('piso',piezas+' piezas',
+    'para '+area.toFixed(2)+' m²',
+    'Se incluye 10% de desperdicio por cortes y roturas.\nArea real: '+area.toFixed(2)+' m² · Pieza: '+Math.round(Math.sqrt(pieza)*100)+'x'+Math.round(Math.sqrt(pieza)*100)+' cm\nSe recomienda pedir un poco mas para tener de repuesto.');
+}
+function calcTubo(){
+  var long=parseFloat(document.getElementById('t-long').value)||0;
+  var tipo=document.getElementById('t-tipo').value;
+  if(!long){toast('Ingresa la longitud');return}
+  var info={
+    'agua-fria':    {desc:'PVC 1/2" agua fría',largo:3,nota:'Tubería PVC hidráulica, presión 13.5kg/cm²'},
+    'agua-caliente':{desc:'CPVC 1/2" agua caliente',largo:3,nota:'Tubería CPVC resistente hasta 93°C'},
+    'drenaje-2':    {desc:'PVC 2" drenaje',largo:3,nota:'Tubería PVC sanitaria, bajadas y ramales'},
+    'drenaje-4':    {desc:'PVC 4" drenaje',largo:6,nota:'Tubería PVC colector principal'},
+    'riego':        {desc:'PVC 3/4" jardín',largo:6,nota:'Tubería PVC hidráulica para riego'}
+  };
+  var d=info[tipo];
+  var tubos=Math.ceil((long/d.largo)*1.1);
+  showCalcResult('tubo',tubos+' tubos',
+    d.desc+' de '+d.largo+'m c/u',
+    d.nota+'\nLongitud requerida: '+long+'m · Con 10% de desperdicio por cortes.\nNo olvides contar codos, tees y pegamento para PVC.');
+}
+
+// ─── RASTREADOR DE PEDIDO ───
+function openRastreo(){
+  document.getElementById('rastreoOverlay').classList.add('open');
+  document.getElementById('rastreoInput').value='';
+  document.getElementById('rastreoResult').innerHTML='';
+  document.getElementById('rastreoResult').classList.remove('show');
+  setTimeout(function(){document.getElementById('rastreoInput').focus()},150);
+}
+function closeRastreo(){
+  document.getElementById('rastreoOverlay').classList.remove('open');
+}
+function buscarPedido(){
+  var code=document.getElementById('rastreoInput').value.trim().toUpperCase();
+  var resultEl=document.getElementById('rastreoResult');
+  if(!code){resultEl.innerHTML='<div class="rastreo-notfound"><span>⚠️</span>Ingresa tu codigo de pedido</div>';resultEl.classList.add('show');return}
+
+  var orders=[];
+  try{orders=JSON.parse(localStorage.getItem('gb_orders')||'[]')}catch(e){}
+  var order=null;
+  for(var i=0;i<orders.length;i++){if((orders[i].code||'').toUpperCase()===code){order=orders[i];break}}
+
+  if(!order){
+    resultEl.innerHTML='<div class="rastreo-notfound"><span>🔍</span>No encontramos el pedido <strong>"'+code+'"</strong><div style="font-size:12px;color:var(--mu);margin-top:6px;font-weight:400">Verifica el codigo en tu confirmacion de WhatsApp</div></div>';
+    resultEl.classList.add('show');
+    return;
+  }
+
+  var st=order.status||'pendiente';
+  var pasos=[
+    {key:'pendiente',label:'Pedido recibido',sub:'Tu pedido fue registrado correctamente',icon:'✓'},
+    {key:'pagado',   label:'Pago confirmado', sub:'Tu pago fue verificado',icon:'💳'},
+    {key:'enviado',  label:'En camino',        sub:'Tu pedido esta en ruta de entrega',icon:'🚚'},
+    {key:'entregado',label:'Entregado',         sub:'Pedido entregado con exito',icon:'🏠'}
+  ];
+  var cancelado=(st==='cancelado');
+  var stIdx={pendiente:0,pagado:1,enviado:2,entregado:3};
+  var curIdx=stIdx[st]!==undefined?stIdx[st]:(cancelado?-1:0);
+
+  var stepsHtml=pasos.map(function(p,i){
+    var cls='';
+    if(cancelado){cls=''}
+    else if(i<curIdx)cls='done';
+    else if(i===curIdx)cls='active';
+    var dotInner=cls==='done'?'✓':(cls==='active'?p.icon:'');
+    return '<div class="rastreo-step"><div class="rs-dot '+cls+'">'+dotInner+'</div><div class="rs-info"><div class="rs-label '+cls+'">'+p.label+'</div><div class="rs-sub">'+p.sub+'</div></div></div>';
+  }).join('');
+
+  if(cancelado){
+    stepsHtml='<div class="rastreo-step"><div class="rs-dot cancel">✕</div><div class="rs-info"><div class="rs-label cancel">Pedido cancelado</div><div class="rs-sub">Contacta con nosotros si tienes dudas</div></div></div>';
+  }
+
+  var pn={transfer:'Transferencia bancaria',whatsapp:'WhatsApp',efectivo:'Efectivo'};
+  var entrega=order.entrega==='recoger'?'Recoger en sucursal':'Envio a domicilio'+(order.muni?' ('+order.muni+')':'');
+
+  resultEl.innerHTML=
+    '<div class="rastreo-code">'+order.code+'</div>'+
+    '<div class="rastreo-cliente">Cliente: <strong>'+order.nombre+'</strong></div>'+
+    '<div class="rastreo-steps">'+stepsHtml+'</div>'+
+    '<div class="rastreo-extra">'+
+      '<strong>Detalles del pedido</strong>'+
+      '<span>💰 Total: <strong>$'+(order.total||0).toLocaleString('es-MX',{minimumFractionDigits:2})+'</strong></span>'+
+      '<span>💳 Pago: '+(pn[order.pay]||order.pay||'-')+'</span>'+
+      '<span>🚚 Entrega: '+entrega+'</span>'+
+      '<span>📅 Fecha: '+(order.fecha||'-')+'</span>'+
+    '</div>'+
+    '<div style="margin-top:14px;text-align:center"><a href="https://wa.me/524621111797?text=Hola%2C%20consulta%20sobre%20mi%20pedido%20'+encodeURIComponent(order.code)+'" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;font-family:\'Space Grotesk\',sans-serif">💬 Consultar por WhatsApp</a></div>';
+
+  resultEl.classList.add('show');
+}
+
+// ─── WHATSAPP FLOTANTE ───
+(function(){
+  var WA_NUM = '524621111797';
+  var el = document.createElement('div');
+  el.className = 'wa-float';
+  el.innerHTML =
+    '<div class="wa-bubble" id="waBubble">\u00bfTienes alguna duda?<small>Estamos para ayudarte \ud83d\ude0a</small></div>' +
+    '<a class="wa-btn" id="waBtnMain" href="https://wa.me/' + WA_NUM + '?text=Hola%2C%20necesito%20ayuda" target="_blank" rel="noopener" title="Contactar por WhatsApp">' +
+    '<span class="wa-pulse"></span>' +
+    '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.86L.057 23.57a.75.75 0 0 0 .925.908l5.878-1.54A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-4.953-1.356l-.354-.21-3.668.962.978-3.576-.23-.368A9.72 9.72 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>' +
+    '</a>';
+  document.body.appendChild(el);
+  setTimeout(function(){
+    var b = document.getElementById('waBubble');
+    if(b){ b.style.opacity='0'; b.style.transition='opacity .4s'; setTimeout(function(){b.style.display='none'},400); }
+  }, 5000);
+})();
+</script>
+</body>
+</html>
